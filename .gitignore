@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+
+# Raw client assets
+/products/
+*.cdr
+*.docx
+*.zip

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minhas Metals | Preview 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#F2F0EB;--ink:#111;--ink2:#4A4A48;--ink3:#6B6A66;--line:#CFC9BE;--orange:#F26B21;--orange-ink:#B3470A;--night:#0E0E0E;--light:#F2F0EB;--mute:#B9B5AD;--g:clamp(20px,4vw,56px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html.locked,html.locked body{overflow:hidden}
+body{background:var(--night);color:var(--light);font-family:'Inter Tight',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul,ol{list-style:none}button{font:inherit;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--g)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.o{color:var(--orange)}.oi{color:var(--orange-ink)}
+.h2{font-weight:400;font-size:clamp(38px,5vw,82px);line-height:1;letter-spacing:-.045em;max-width:13em;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;font-weight:500;font-size:15px;border:1.5px solid transparent;transition:background .3s,color .3s,border-color .3s}
+.btn-o{background:var(--orange);color:var(--night)}.btn-o:hover{background:var(--light)}
+.btn-l{border-color:currentColor}.btn-l:hover{background:var(--light);color:var(--night);border-color:var(--light)}
+.btn-k{background:var(--night);color:var(--light)}.btn-k:hover{background:var(--light);color:var(--night)}
+.link{display:inline-flex;gap:8px;border-bottom:1.5px solid var(--orange);padding-bottom:4px;font-weight:500}
+.link::after{content:'→';transition:transform .3s}.link:hover::after{transform:translateX(5px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.light{position:relative;z-index:2;background:var(--paper);color:var(--ink)}
+.orange{position:relative;z-index:2;background:var(--orange);color:var(--night)}
+
+.loader{position:fixed;inset:0;z-index:200;background:var(--night);overflow:hidden}
+.metal{position:absolute;inset:0;background:var(--orange);transform:scaleY(0);transform-origin:bottom}
+.loader-in{position:absolute;left:var(--g);right:var(--g);bottom:var(--g);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--light)}
+.loader-num{font-weight:300;font-size:clamp(96px,20vw,300px);line-height:.8;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+.cursor{position:fixed;left:0;top:0;z-index:150;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--orange);pointer-events:none;display:none;align-items:center;justify-content:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease)}
+.has-cursor .cursor{display:flex}.cursor span{font-size:12px;font-weight:500;color:var(--night);opacity:0;transition:opacity .2s}
+.cursor.big{width:84px;height:84px;margin:-42px 0 0 -42px}.cursor.big span{opacity:1}
+
+.hud{position:fixed;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none}
+.hud-g{position:absolute;left:0;top:0}
+.co{position:absolute;left:calc(var(--dx) * var(--rad,200px));top:calc(var(--dy) * var(--rad,200px));display:flex;align-items:center;white-space:nowrap}
+.co.l{flex-direction:row-reverse;transform:translateX(-100%)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);margin:-4px 0 0 -4px;opacity:0;transition:opacity .3s}
+.co.l .dot{margin:-4px -4px 0 0}
+.ln{width:clamp(40px,6vw,110px);height:1px;background:rgba(242,240,235,.6);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.co.l .ln{transform-origin:right}
+.tx{padding-left:10px;opacity:0;transform:translateY(6px);transition:opacity .5s .35s,transform .5s .35s;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--light)}
+.co.l .tx{padding:0 10px 0 0}
+.hud-g.on .dot{opacity:1}.hud-g.on .ln{transform:scaleX(1)}.hud-g.on .tx{opacity:1;transform:none}
+
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;transition:transform .5s var(--ease),color .4s}
+.hd .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.hd.hide{transform:translateY(-100%)}.hd[data-theme=light]{color:var(--ink)}.hd[data-theme=orange]{color:var(--night)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.logo i{display:flex;gap:3px}.logo i::before,.logo i::after{content:'';width:11px;height:20px;border-radius:6px;background:var(--orange)}
+.hd[data-theme=orange] .logo i::before,.hd[data-theme=orange] .logo i::after{background:var(--night)}
+.nav{display:flex;gap:30px;align-items:center;font-size:15px}
+.nl{position:relative}.nl::after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nl:hover::after{transform:scaleX(1);transform-origin:left}
+.quote{border:1.5px solid currentColor;padding:10px 16px;font-weight:500}
+
+.hero{position:relative;height:100svh;min-height:660px;display:flex;flex-direction:column;justify-content:space-between;padding-top:76px;overflow:hidden}
+.ticker{border-block:1px solid rgba(242,240,235,.14);overflow:hidden;padding:10px 0;color:#A5A29B}
+.tk{display:flex;width:max-content;animation:mq 46s linear infinite}.tk span{padding-right:56px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero-type{position:relative;padding:0 var(--g)}
+.ht{display:block;overflow:hidden;font-weight:400;font-size:clamp(60px,11.5vw,220px);line-height:.9;letter-spacing:-.06em;padding-bottom:.03em}
+.ht span{display:inline-block}.ht.r{text-align:right;color:var(--orange)}
+.js .ht span{transform:translateY(110%)}.js .fade{opacity:0}
+.hero-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px;padding-bottom:clamp(24px,3vw,40px)}
+.hero-foot p{max-width:36ch;color:var(--mute);font-size:15px}.hero-foot .acts{justify-self:end}
+.cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
+.cue::after{content:'';width:1px;height:44px;background:currentColor;animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.about{padding:clamp(110px,13vw,210px) 0}
+.st-top{display:flex;justify-content:space-between;margin-bottom:56px}
+.st-text{font-weight:400;font-size:clamp(34px,5vw,84px);line-height:1.1;letter-spacing:-.04em;max-width:17em}
+.pill{display:inline-block;width:1.9em;height:.82em;border-radius:999px;overflow:hidden;vertical-align:-.06em;background:#d9d4ca}.pill img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px;border-top:1px solid var(--ink)}
+.facts div{padding-top:18px}.facts b{display:block;font-weight:400;font-size:28px;letter-spacing:-.03em;margin-top:6px}
+
+.chap{position:relative;min-height:115vh;display:flex;align-items:center}
+.chap-in{position:relative;width:min(44vw,620px);margin-left:var(--g)}
+.chap-num{display:block;font-weight:300;font-size:clamp(80px,10vw,170px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(242,240,235,.4)}
+.chap h2{font-weight:400;font-size:clamp(34px,4vw,64px);line-height:1.02;letter-spacing:-.04em;margin:22px 0 16px}
+.chap p{color:var(--mute);max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}.chips span{border:1px solid rgba(242,240,235,.25);padding:7px 12px;font-size:13px}
+
+.gal{padding:clamp(100px,11vw,180px) 0;overflow:hidden}
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.gview{cursor:grab;touch-action:pan-y;user-select:none}.gview:active{cursor:grabbing}
+.gtrack{display:flex;gap:24px;padding:0 var(--g);width:max-content;will-change:transform}
+.gcard{width:clamp(280px,30vw,460px)}.gimg{aspect-ratio:3/4;overflow:hidden;background:#ddd8cf}
+.gimg img{width:120%;max-width:none;height:100%;object-fit:cover;margin-left:-10%;pointer-events:none;-webkit-user-drag:none}
+.gcard h3{font-weight:500;font-size:20px;letter-spacing:-.02em;margin-top:16px}.gcard p{font-size:14px;color:var(--ink2);margin-top:4px;max-width:36ch}
+.gbtns{display:flex;gap:8px}.gbtn{width:52px;height:52px;border:1.5px solid var(--ink);background:none;font-size:20px;cursor:pointer}.gbtn:hover{background:var(--ink);color:var(--paper)}
+
+.nums{padding:clamp(100px,11vw,180px) 0}
+.ngrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--night);margin-top:56px}
+.num{padding:28px 20px 0 0}.num+.num{padding-left:20px;border-left:1.5px solid var(--night)}
+.num b{display:block;font-weight:300;font-size:clamp(54px,6.4vw,120px);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.num small{font-size:.3em;margin-left:.1em;letter-spacing:0}.num span{display:block;margin-top:14px}
+
+.cta{position:relative;min-height:115vh;display:flex;align-items:center}
+.cta-in{width:min(56vw,860px);margin-left:var(--g)}
+.cta-t{font-weight:400;font-size:clamp(54px,8.5vw,150px);line-height:.9;letter-spacing:-.055em;margin:18px 0 26px}
+.cta-t span{color:var(--orange)}.cta p{max-width:44ch;color:var(--mute);margin-bottom:30px}
+
+footer{position:relative;z-index:2;background:var(--night);color:#D9D6CF;padding:clamp(72px,8vw,120px) 0 0;overflow:hidden;border-top:1px solid #222}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+.fgrid h4{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.fgrid p,.fgrid li{font-size:14px;line-height:1.7}.fsign{font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.035em;color:#fff;margin-bottom:28px}.fsign span{color:var(--orange)}
+.wordmark{font-weight:500;font-size:clamp(52px,14.6vw,280px);line-height:.8;letter-spacing:-.065em;color:var(--light);white-space:nowrap;margin-top:80px;transform:translateY(12%)}.wordmark span{color:var(--orange)}
+
+@media(max-width:900px){
+.nl{display:none}.hero-foot{grid-template-columns:1fr}.hero-foot .acts{justify-self:start}.cue{display:none}
+.facts{grid-template-columns:1fr}.chap{align-items:flex-end;min-height:120vh}
+.chap-in{width:auto;margin:0 var(--g) 8vh;background:rgba(14,14,14,.92);padding:24px;border:1px solid #262626}
+.hud{display:none}.ngrid{grid-template-columns:1fr 1fr}.num,.num+.num{padding:22px 10px 22px 0;border-left:0;border-bottom:1.5px solid var(--night)}
+.cta{align-items:flex-end}.cta-in{width:auto;margin:0 var(--g) 10vh}.fgrid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.tk{animation:none}.js .ht span{transform:none}.js .fade{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true"><div class="metal" id="metal"></div><div class="loader-in"><span class="mono">Pouring the first heat</span><span class="loader-num" id="ln">000</span></div></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cursor" id="cur" aria-hidden="true"><span>View</span></div>
+
+<div class="hud" id="hud" aria-hidden="true">
+  <div class="hud-g" data-g="a">
+    <div class="co" style="--dx:.9;--dy:-.45"><i class="dot"></i><span class="ln"></span><span class="tx">Tooth profile</span></div>
+    <div class="co" style="--dx:.55;--dy:.6"><i class="dot"></i><span class="ln"></span><span class="tx">Pitch circle</span></div>
+    <div class="co l" style="--dx:-.2;--dy:.05"><i class="dot"></i><span class="ln"></span><span class="tx">Bore and hub</span></div>
+  </div>
+  <div class="hud-g" data-g="b">
+    <div class="co l" style="--dx:-.85;--dy:.35"><i class="dot"></i><span class="ln"></span><span class="tx">Flange face</span></div>
+    <div class="co" style="--dx:.7;--dy:.3"><i class="dot"></i><span class="ln"></span><span class="tx">Bolt circle</span></div>
+    <div class="co" style="--dx:.2;--dy:-.55"><i class="dot"></i><span class="ln"></span><span class="tx">Hub neck</span></div>
+  </div>
+  <div class="hud-g" data-g="c">
+    <div class="co" style="--dx:.1;--dy:-.5"><i class="dot"></i><span class="ln"></span><span class="tx">Spectro · chemistry</span></div>
+    <div class="co" style="--dx:.15;--dy:.05"><i class="dot"></i><span class="ln"></span><span class="tx">Microstructure · grain</span></div>
+    <div class="co l" style="--dx:-.6;--dy:.4"><i class="dot"></i><span class="ln"></span><span class="tx">Brinell · hardness</span></div>
+  </div>
+  <div class="hud-g" data-g="d">
+    <div class="co" style="--dx:.8;--dy:-.4"><i class="dot"></i><span class="ln"></span><span class="tx">CT11–CT13 · ISO 8062-3</span></div>
+    <div class="co l" style="--dx:-.8;--dy:.1"><i class="dot"></i><span class="ln"></span><span class="tx">Grade · to your drawing</span></div>
+    <div class="co" style="--dx:.5;--dy:.55"><i class="dot"></i><span class="ln"></span><span class="tx">Machined where specified</span></div>
+  </div>
+</div>
+
+<header class="hd" id="hd" data-theme="dark"><div class="wrap">
+  <a href="#hero" class="logo"><i></i>Minhas Metals</a>
+  <nav class="nav"><a class="nl" href="#about">About</a><a class="nl" href="#c1">Products</a><a class="nl" href="#c3">Quality</a><a class="nl" href="#gal">Process</a><a class="quote mag" href="#cta">Request a quote</a></nav>
+</div></header>
+
+<section class="hero" id="hero" data-theme="dark" data-st="sprocket solid center none">
+  <div class="ticker mono"><div class="tk">
+    <span>Grey iron FG 150–350 · IS 210</span><span>SG iron 400/15–600/3 · IS 1865</span><span>Tolerance CT11–CT13 · ISO 8062-3</span><span>200 t casting / month</span><span>Single pieces to 450 kg</span><span>Dera Bassi, Punjab</span>
+    <span>Grey iron FG 150–350 · IS 210</span><span>SG iron 400/15–600/3 · IS 1865</span><span>Tolerance CT11–CT13 · ISO 8062-3</span><span>200 t casting / month</span><span>Single pieces to 450 kg</span><span>Dera Bassi, Punjab</span>
+  </div></div>
+  <div class="hero-type"><h1><span class="ht"><span>Stronger parts.</span></span><span class="ht r"><span>Longer life.</span></span></h1></div>
+  <div class="wrap hero-foot">
+    <p class="fade">A precision sand-casting foundry pouring grey iron, SG iron, steel and aluminium to your drawing. Melt to machined, under one roof.</p>
+    <span class="cue mono fade">Scroll</span>
+    <div class="acts fade"><a href="#cta" class="btn btn-o mag">Request a quote</a><a href="#" class="btn btn-l mag">Catalogue</a></div>
+  </div>
+</section>
+
+<section class="light about" id="about" data-theme="light" data-st="- - hide none"><div class="wrap">
+  <div class="st-top"><span class="mono oi">About Minhas Metals</span><span class="mono">Est. 2018</span></div>
+  <p class="st-text" id="stText">We pour grey iron, SG iron and steel for the machines that move earth, work the land and drive industry.</p>
+  <div class="facts">
+    <div data-r><span class="mono oi">Where</span><b>Dera Bassi, Punjab</b></div>
+    <div data-r><span class="mono oi">Facility</span><b>30,000 sq ft</b></div>
+    <div data-r><span class="mono oi">How</span><b>Melt to machined, one roof</b></div>
+  </div>
+</div></section>
+
+<section class="chap" id="c1" data-theme="dark" data-st="sprocket solid right a"><div class="chap-in" data-r>
+  <span class="chap-num">01</span><span class="mono o">Earthmoving and mining</span>
+  <h2>Wear parts that take the load every shift.</h2>
+  <p>Tooth points, adapters, sprockets and linkages for excavators, loaders and mining equipment, poured to your drawing and grade.</p>
+  <div class="chips"><span>Tooth points</span><span>Tooth adapters</span><span>Chain sprockets</span><span>H-links and I-links</span><span>Side cutters</span><span>Brake drums</span></div>
+  <a href="#" class="link">Earthmoving products</a>
+</div></section>
+
+<section class="chap" id="c2" data-theme="dark" data-st="flange solid right b"><div class="chap-in" data-r>
+  <span class="chap-num">02</span><span class="mono o">Agriculture, automotive and industrial</span>
+  <h2>Housings, flanges and caps, cast to fit first time.</h2>
+  <p>Tractor and harvester gearboxes, bearing housings, steering knuckles, pump housings, flanges and cover plates.</p>
+  <div class="chips"><span>Tractor gearboxes</span><span>Flanges</span><span>Bearing housings</span><span>Steering knuckles</span><span>Pump housings</span><span>Pulleys</span></div>
+  <a href="#" class="link">Agriculture and industrial products</a>
+</div></section>
+
+<section class="chap" id="c3" data-theme="dark" data-st="flange cut right c"><div class="chap-in" data-r>
+  <span class="chap-num">03</span><span class="mono o">Quality</span>
+  <h2>Corrected in the furnace. Never after the pour.</h2>
+  <p>Every heat is checked on the spectrometer before the ladle moves, then verified for microstructure and Brinell hardness. A rejection on our floor rarely becomes one on yours.</p>
+  <div class="chips"><span>Spectro analysis</span><span>Microstructure review</span><span>Brinell hardness</span></div>
+  <a href="#" class="link">How we test</a>
+</div></section>
+
+<section class="chap" id="c4" data-theme="dark" data-st="flange wire right d"><div class="chap-in" data-r>
+  <span class="chap-num">04</span><span class="mono o">Cast to drawing</span>
+  <h2>Your drawing, your grade, our repeatability.</h2>
+  <p>General tolerance class CT11–CT13 to ISO 8062-3. Machined on our CNC turning centre where the drawing calls for it, so the hundredth casting matches the first.</p>
+  <div class="chips"><span>Grey iron · IS 210</span><span>SG iron · IS 1865</span><span>Mild and alloy steel</span><span>Aluminium</span></div>
+  <a href="#" class="link">All capabilities</a>
+</div></section>
+
+<section class="light gal" id="gal" data-theme="light" data-st="- - hide none">
+  <div class="wrap gal-head"><div><span class="mono oi">05 / Melt to machined</span><h2 class="h2">One boundary wall. Furnace to dispatch bay.</h2></div>
+    <div class="gbtns"><button class="gbtn" id="gprev" aria-label="Previous">←</button><button class="gbtn" id="gnext" aria-label="Next">→</button></div></div>
+  <div class="gview" id="gview" data-cursor="Drag"><div class="gtrack" id="gtrack"></div></div>
+</section>
+
+<section class="orange nums" data-theme="orange" data-st="- - hide none"><div class="wrap">
+  <span class="mono">06 / Capacity</span><h2 class="h2">Built for the repeat order.</h2>
+  <div class="ngrid">
+    <div class="num"><b><em data-count="200" style="font-style:normal">200</em><small>t</small></b><span class="mono">Casting per month</span></div>
+    <div class="num"><b><em data-count="30" style="font-style:normal">30</em><small>t</small></b><span class="mono">Fabrication per month</span></div>
+    <div class="num"><b><em data-count="450" style="font-style:normal">450</em><small>kg</small></b><span class="mono">Max single piece</span></div>
+    <div class="num"><b><em data-count="30000" style="font-style:normal">30,000</em><small>sq ft</small></b><span class="mono">Facility</span></div>
+  </div>
+</div></section>
+
+<section class="cta" id="cta" data-theme="dark" data-st="sprocket solid right none"><div class="cta-in" data-r>
+  <span class="mono o">Request a quote</span>
+  <h2 class="cta-t">Send a drawing. <span>Get a real number.</span></h2>
+  <p>Share the drawing, grade, annual volume and target price. You receive a quotation with tooling cost and lead time shown separately.</p>
+  <div class="acts"><a href="#" class="btn btn-o mag">Send your drawing</a><a href="#" class="btn btn-l mag">WhatsApp us</a></div>
+</div></section>
+
+<footer data-theme="dark" data-st="- - hide none"><div class="wrap">
+  <div class="fgrid">
+    <div><p class="fsign">Casting strength.<br><span>Delivering value.</span></p><a href="#cta" class="btn btn-o mag">Send a drawing</a></div>
+    <div><h4>Works</h4><p>Khasra No. 541, Barwala Road, Village Bhagwanpur, Tehsil Dera Bassi, SAS Nagar, Punjab 140507</p></div>
+    <div><h4>Head office</h4><p>CW-178, Sanjay Gandhi Transport Nagar, Delhi 110042</p></div>
+    <div><h4>Contact</h4><ul><li>+91 98998 73370</li><li>sanminhas@gmail.com</li></ul></div>
+  </div>
+  <p class="wordmark" aria-hidden="true">Minhas<span> Metals</span></p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var html = document.documentElement;
+  var MM = window.MM = { ready: false, px: 0, py: 0, target: { model: 'sprocket', mode: 'solid', pos: 'center', hud: 'none' } };
+  gsap.registerPlugin(ScrollTrigger);
+
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  var U = function (id, w) { return 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&q=72&w=' + (w || 900); };
+  var parts = ['We pour', U('photo-1757509022941-3910376728c0', 400), 'grey iron, SG iron and steel', U('photo-1572277603731-6941cdb65597', 400), 'for the machines that', U('photo-1580901369227-308f6f40bdeb', 400), 'move earth, work the land and drive industry.'];
+  document.getElementById('stText').innerHTML = parts.map(function (p, i) {
+    return i % 2 === 0 ? p.split(' ').map(function (w) { return '<span class="sw">' + w + '</span>'; }).join(' ') : '<span class="pill"><img src="' + p + '" alt=""></span>';
+  }).join(' ');
+
+  var stages = [
+    ['photo-1571590946238-a0ba990d12a9', '01 · Melt', 'Melted by induction', '350 kW Electrotherm furnace, twin crucibles of 500 kg and 300 kg.'],
+    ['photo-1769147339214-076740872485', '02 · Test', 'Checked before the ladle moves', 'Spectro analysis on every heat, corrected in the furnace.'],
+    ['photo-1572277603731-6941cdb65597', '03 · Mould', 'Machine or hand moulded', 'Darpa 450-CD 920 line, hand moulding to 450 kg.'],
+    ['photo-1684259499227-e9844ab79747', '04 · Sand', 'Sand prepared automatically', 'Automatic sand plant with a 100-ton hopper.'],
+    ['photo-1757509022941-3910376728c0', '05 · Treat', 'Heat treated in-house', 'GCF heat treatment inside the same boundary wall.'],
+    ['photo-1705875021755-88ba2c835524', '06 · Blast', 'Shot-blasted and fettled', 'Tumbler shot blasting and fettling.'],
+    ['photo-1666634157070-6fd830fb5672', '07 · Machine', 'Machined to drawing', 'CNC turning where the drawing calls for it.'],
+    ['photo-1764114235891-66ff86abaf87', '08 · Cut', 'Cut and fabricated', '6 kW fibre laser, 30 tons of fabrication a month.']
+  ];
+  var gtrack = document.getElementById('gtrack');
+  gtrack.innerHTML = stages.map(function (s) {
+    return '<article class="gcard"><div class="gimg"><img src="' + U(s[0], 1000) + '" alt="" draggable="false"></div><span class="mono oi" style="display:block;margin-top:16px">' + s[1] + '</span><h3>' + s[2] + '</h3><p>' + s[3] + '</p></article>';
+  }).join('');
+
+  function intro() {
+    html.classList.remove('locked');
+    if (lenis) lenis.start();
+    MM.ready = true;
+    if (MM.onTarget) MM.onTarget();
+    gsap.fromTo('.ht span', { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 1.4, ease: 'power4.out', stagger: 0.14, delay: 0.5 });
+    gsap.fromTo('.fade', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 1 });
+  }
+  var loader = document.getElementById('loader');
+  if (reduce) { loader.remove(); intro(); }
+  else {
+    html.classList.add('locked');
+    if (lenis) lenis.stop();
+    var c = { v: 0 }, ln = document.getElementById('ln');
+    gsap.timeline()
+      .to(c, { v: 100, duration: 2, ease: 'power2.inOut', onUpdate: function () { ln.textContent = String(Math.round(c.v)).padStart(3, '0'); } })
+      .to('#metal', { scaleY: 1, duration: 2, ease: 'power2.inOut' }, 0)
+      .to(loader, { yPercent: -100, duration: 1, ease: 'power4.inOut', onComplete: function () { loader.remove(); } }, '+=0.1')
+      .add(intro, '-=0.7');
+  }
+
+  var hd = document.getElementById('hd'), last = 0;
+  function onScroll(y) { hd.classList.toggle('hide', y > last && y > 300); last = y; }
+  if (lenis) lenis.on('scroll', function (e) { onScroll(e.scroll); }); else addEventListener('scroll', function () { onScroll(scrollY); }, { passive: true });
+  document.querySelectorAll('[data-theme]').forEach(function (sec) {
+    if (sec === hd) return;
+    ScrollTrigger.create({ trigger: sec, start: 'top 40px', end: 'bottom 40px', onToggle: function (s) { if (s.isActive) hd.dataset.theme = sec.dataset.theme; } });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href'); if (id.length < 2) return;
+      var t = document.querySelector(id); if (!t) return;
+      e.preventDefault(); if (lenis) lenis.scrollTo(t); else t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  var huds = document.querySelectorAll('.hud-g');
+  document.querySelectorAll('[data-st]').forEach(function (sec) {
+    var p = sec.dataset.st.split(' ');
+    ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: function (s) {
+      if (!s.isActive) return;
+      if (p[0] !== '-') MM.target.model = p[0];
+      if (p[1] !== '-') MM.target.mode = p[1];
+      MM.target.pos = p[2]; MM.target.hud = p[3];
+      huds.forEach(function (g) { g.classList.toggle('on', g.dataset.g === p[3]); });
+      if (MM.onTarget) MM.onTarget();
+    } });
+  });
+
+  if (!reduce) {
+    gsap.utils.toArray('[data-r]').forEach(function (el) { gsap.from(el, { opacity: 0, y: 40, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }); });
+    gsap.utils.toArray('.h2').forEach(function (el) { gsap.from(el, { opacity: 0, y: 40, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }); });
+    var stST = function () { return { trigger: '#stText', start: 'top 78%', end: 'bottom 45%', scrub: true }; };
+    gsap.fromTo('.sw', { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: stST() });
+    gsap.fromTo('.pill', { scale: 0.3 }, { scale: 1, stagger: 0.3, ease: 'none', scrollTrigger: stST() });
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var t = +el.dataset.count, o = { v: 0 }; el.textContent = '0';
+      ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { gsap.to(o, { v: t, duration: 2, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.v).toLocaleString('en-IN'); } }); } });
+    });
+  }
+
+  var gview = document.getElementById('gview'), gx = 0, gtx = 0, drag = false, sx = 0, st = 0, vel = 0, lx = 0;
+  var gmin = function () { return Math.min(0, gview.clientWidth - gtrack.scrollWidth); };
+  gview.addEventListener('pointerdown', function (e) { drag = true; sx = e.clientX; st = gtx; lx = e.clientX; vel = 0; gview.setPointerCapture(e.pointerId); });
+  gview.addEventListener('pointermove', function (e) { if (!drag) return; gtx = st + (e.clientX - sx); vel = e.clientX - lx; lx = e.clientX; });
+  var endDrag = function () { if (!drag) return; drag = false; gtx += vel * 14; };
+  gview.addEventListener('pointerup', endDrag); gview.addEventListener('pointercancel', endDrag);
+  var step = function () { return gtrack.children[0].getBoundingClientRect().width + 24; };
+  document.getElementById('gnext').addEventListener('click', function () { gtx -= step(); });
+  document.getElementById('gprev').addEventListener('click', function () { gtx += step(); });
+  var imgs = gtrack.querySelectorAll('.gimg img');
+  gsap.ticker.add(function () {
+    if (!drag) gtx = Math.max(gmin(), Math.min(0, gtx));
+    gx += (gtx - gx) * 0.12;
+    gtrack.style.transform = 'translate3d(' + gx.toFixed(2) + 'px,0,0)';
+    var sk = Math.max(-6, Math.min(6, (gtx - gx) * 0.02));
+    imgs.forEach(function (im) { im.style.transform = 'translateX(' + (gx * 0.05).toFixed(2) + 'px) skewX(' + sk.toFixed(2) + 'deg)'; });
+  });
+
+  if (fine && !reduce) {
+    html.classList.add('has-cursor');
+    var cur = document.getElementById('cur'), label = cur.querySelector('span');
+    gsap.set(cur, { x: -100, y: -100 });
+    var cx = gsap.quickTo(cur, 'x', { duration: 0.25, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: 0.25, ease: 'power3' });
+    addEventListener('mousemove', function (e) { cx(e.clientX); cy(e.clientY); MM.px = e.clientX / innerWidth - 0.5; MM.py = e.clientY / innerHeight - 0.5; });
+    document.querySelectorAll('[data-cursor]').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { label.textContent = el.dataset.cursor; cur.classList.add('big'); });
+      el.addEventListener('mouseleave', function () { cur.classList.remove('big'); });
+    });
+    document.querySelectorAll('.mag').forEach(function (b) {
+      b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.3, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.4, ease: 'power3' }); });
+      b.addEventListener('mouseleave', function () { gsap.to(b, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,0.4)' }); });
+    });
+  }
+  ScrollTrigger.sort();
+  addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const MM = window.MM, gsap = window.gsap;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100); camera.position.z = 9;
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const rim = new THREE.DirectionalLight(0xffb27a, 1.5); rim.position.set(-4, -2, -3); scene.add(rim);
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(3, 5, 4); scene.add(key);
+
+const noise = (() => {
+  const s = 256, c = document.createElement('canvas'); c.width = c.height = s;
+  const x = c.getContext('2d'), d = x.createImageData(s, s);
+  for (let k = 0; k < s * s; k++) { const v = 165 + Math.random() * 70; d.data[k * 4] = d.data[k * 4 + 1] = d.data[k * 4 + 2] = v; d.data[k * 4 + 3] = 255; }
+  x.putImageData(d, 0, 0);
+  for (let k = 0; k < 90; k++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(40,40,40,.07)' : 'rgba(255,255,255,.07)'; x.beginPath(); x.arc(Math.random() * s, Math.random() * s, 4 + Math.random() * 26, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); return t;
+})();
+const circle = (r, x = 0, y = 0) => { const p = new THREE.Path(); p.absarc(x, y, r, 0, Math.PI * 2, true); return p; };
+
+function sprocketGeos() {
+  const plate = new THREE.Shape(), N = 21, per = 32, total = N * per;
+  for (let k = 0; k < total; k++) {
+    const th = (k / total) * Math.PI * 2, d = Math.abs((k % per) / per - 0.5) * 2;
+    const r = 1.36 + 0.26 * Math.pow(Math.sin(d * Math.PI / 2), 1.8);
+    k ? plate.lineTo(Math.cos(th) * r, Math.sin(th) * r) : plate.moveTo(Math.cos(th) * r, Math.sin(th) * r);
+  }
+  plate.closePath(); plate.holes.push(circle(0.5));
+  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + Math.PI / 6; plate.holes.push(circle(0.09, Math.cos(a) * 1.08, Math.sin(a) * 1.08)); }
+  const a = new THREE.ExtrudeGeometry(plate, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.025, bevelSegments: 3, curveSegments: 40 }); a.center();
+  const hub = new THREE.Shape(); hub.absarc(0, 0, 0.8, 0, Math.PI * 2, false); hub.holes.push(circle(0.5));
+  const b = new THREE.ExtrudeGeometry(hub, { depth: 0.62, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 4, curveSegments: 64 }); b.center();
+  return [a, b];
+}
+function flangeGeos() {
+  const disc = new THREE.Shape(); disc.absarc(0, 0, 1.6, 0, Math.PI * 2, false); disc.holes.push(circle(0.5));
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + Math.PI / 8; disc.holes.push(circle(0.11, Math.cos(a) * 1.22, Math.sin(a) * 1.22)); }
+  const a = new THREE.ExtrudeGeometry(disc, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.03, bevelSegments: 3, curveSegments: 72 });
+  a.rotateX(-Math.PI / 2); a.translate(0, -0.6, 0);
+  const prof = [[0.5, -0.3], [1.0, -0.3], [0.68, 0.3], [0.68, 0.6], [0.5, 0.6], [0.5, -0.3]].map(p => new THREE.Vector2(p[0], p[1]));
+  const b = new THREE.LatheGeometry(prof, 96);
+  return [a, b];
+}
+
+const cutPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 99);
+const BASE = new THREE.Color(0x5f6266), DARK = new THREE.Color(0x1c1c1c);
+function makeModel(kind) {
+  const meltPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 99);
+  const mat = new THREE.MeshStandardMaterial({ color: BASE.clone(), metalness: 0.92, roughness: 0.55, roughnessMap: noise, bumpMap: noise, bumpScale: 1, emissive: 0xff4a0a, emissiveMap: noise, emissiveIntensity: 0, side: THREE.DoubleSide, clippingPlanes: [cutPlane, meltPlane] });
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xF26B21, transparent: true, opacity: 0, clippingPlanes: [cutPlane, meltPlane] });
+  const root = new THREE.Group(), tilt = new THREE.Group(), spin = new THREE.Group();
+  root.add(tilt); tilt.add(spin); scene.add(root); root.visible = false;
+  (kind === 'sprocket' ? sprocketGeos() : flangeGeos()).forEach(g => { spin.add(new THREE.Mesh(g, mat)); spin.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), lineMat)); });
+  return { kind, root, tilt, spin, mat, lineMat, meltPlane, heat: 0, fill: 1, axis: kind === 'sprocket' ? 'z' : 'y', preset: kind === 'sprocket' ? { rx: 0.35, ry: -0.5 } : { rx: 0.62, ry: 0.35 } };
+}
+const models = { sprocket: makeModel('sprocket'), flange: makeModel('flange') };
+
+const NS = 500, sPos = new Float32Array(NS * 3).fill(-99), sVel = new Float32Array(NS * 3), sLife = new Float32Array(NS);
+const sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+const sparks = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xffa44a, size: 0.05, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(sparks);
+
+let current = null, busy = false, emitFor = null;
+const box = new THREE.Box3();
+function applyFill(m) {
+  if (m.fill >= 0.999) { m.meltPlane.constant = 99; return; }
+  box.setFromObject(m.root); const h = box.max.y - box.min.y;
+  m.meltPlane.constant = box.min.y - 0.02 + m.fill * (h + 0.04);
+}
+function switchTo(kind) {
+  const next = models[kind];
+  if (!next || next === current || busy) return;
+  busy = true;
+  const prev = current;
+  const tl = gsap.timeline();
+  if (prev) {
+    gsap.killTweensOf(prev);
+    tl.to(prev, { heat: 1, duration: 0.35, ease: 'power1.in' })
+      .add(() => { emitFor = prev; })
+      .to(prev, { fill: 0, duration: 0.9, ease: 'power2.in' })
+      .add(() => { prev.root.visible = false; prev.fill = 1; prev.heat = 0; });
+  }
+  tl.add(() => { current = next; next.fill = 0; next.heat = 1; next.root.visible = true; emitFor = next; })
+    .to(next, { fill: 1, duration: 1.2, ease: 'power2.out' })
+    .add(() => { emitFor = null; busy = false; if (MM.target.model !== current.kind) switchTo(MM.target.model); })
+    .to(next, { heat: 0, duration: 2.4, ease: 'power2.out' });
+}
+MM.onTarget = () => { if (MM.ready) switchTo(MM.target.model); };
+
+const P = { center: { x: 0, y: 0.03, s: 1 }, right: { x: 0.24, y: 0, s: 0.86 } };
+const PM = { center: { x: 0, y: 0.1, s: 0.72 }, right: { x: 0, y: 0.24, s: 0.52 } };
+const cur = { x: 0, y: 0.03, s: 1, cut: 0, wire: 0 };
+let visH = 1, visW = 1, drawn = true;
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  visH = 2 * Math.tan(THREE.MathUtils.degToRad(15)) * 9; visW = visH * camera.aspect;
+}
+resize(); addEventListener('resize', resize);
+const hud = document.getElementById('hud'), v3 = new THREE.Vector3(), clock = new THREE.Clock();
+
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), k = 1 - Math.pow(0.002, dt);
+  const map = innerWidth < 900 ? PM : P, t = MM.target;
+  const pos = map[t.pos] || { x: cur.x, y: cur.y, s: 0 };
+  cur.x += (pos.x - cur.x) * k; cur.y += (pos.y - cur.y) * k; cur.s += (pos.s - cur.s) * k;
+  cur.cut += ((t.mode === 'cut' ? 1 : 0) - cur.cut) * k;
+  cur.wire += ((t.mode === 'wire' ? 1 : 0) - cur.wire) * k;
+
+  const diam = cur.s * visH * 0.62;
+  if (current) {
+    const m = current;
+    m.root.position.set(cur.x * visW, cur.y * visH, 0);
+    m.root.scale.setScalar(Math.max(diam, 0.0001) / 3.3);
+    m.tilt.rotation.x = m.preset.rx + MM.py * 0.3;
+    m.tilt.rotation.y = m.preset.ry + MM.px * 0.4;
+    if (!reduce) m.spin.rotation[m.axis] += dt * 0.25 * (1 - cur.cut) * (m.axis === 'z' ? -1 : 1);
+    m.mat.emissiveIntensity = m.heat * m.heat * 3.2;
+    m.mat.roughness = 0.55 + m.heat * 0.25;
+    m.mat.color.copy(BASE).lerp(DARK, cur.wire * 0.85);
+    m.lineMat.opacity = cur.wire;
+    applyFill(m);
+    cutPlane.constant = m.root.position.x + (1 - cur.cut) * 8;
+    v3.copy(m.root.position).project(camera);
+    hud.style.transform = 'translate(' + ((v3.x * 0.5 + 0.5) * innerWidth).toFixed(1) + 'px,' + ((-v3.y * 0.5 + 0.5) * innerHeight).toFixed(1) + 'px)';
+    hud.style.setProperty('--rad', ((diam / 2) / visH * innerHeight).toFixed(1) + 'px');
+  }
+
+  const lineY = emitFor && emitFor.meltPlane.constant < 50 ? emitFor.meltPlane.constant : null;
+  let spawn = lineY !== null && !reduce ? 14 : 0;
+  const rx = current ? current.root.position.x : 0, rad = diam / 2;
+  for (let i = 0; i < NS; i++) {
+    const j = i * 3;
+    if (sLife[i] > 0) {
+      sLife[i] -= dt; sVel[j + 1] -= 4 * dt;
+      sPos[j] += sVel[j] * dt; sPos[j + 1] += sVel[j + 1] * dt; sPos[j + 2] += sVel[j + 2] * dt;
+      if (sLife[i] <= 0) sPos[j + 1] = -99;
+    } else if (spawn > 0) {
+      spawn--; sLife[i] = 0.5 + Math.random() * 0.7;
+      sPos[j] = rx + (Math.random() * 2 - 1) * rad * 0.9; sPos[j + 1] = lineY; sPos[j + 2] = (Math.random() - 0.5) * rad * 0.6;
+      sVel[j] = (Math.random() - 0.5) * 1.6; sVel[j + 1] = 0.8 + Math.random() * 2.4; sVel[j + 2] = (Math.random() - 0.5) * 1.6;
+    }
+  }
+  sGeo.attributes.position.needsUpdate = true;
+
+  if (cur.s < 0.005 && !busy && lineY === null) { if (drawn) { renderer.clear(); drawn = false; } return; }
+  drawn = true;
+  renderer.render(scene, camera);
+});
+if (MM.ready) switchTo(MM.target.model);
+</script>
+</body>
+</html>
