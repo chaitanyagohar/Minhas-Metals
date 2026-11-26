@@ -83,6 +83,7 @@ export function Preloader() {
     const ready = () => {
       if (w.__mmReady) return;
       w.__mmReady = true;
+      document.documentElement.classList.add('mm-ready');
       window.dispatchEvent(new Event('mm:ready'));
     };
     const el = root.current;
@@ -93,6 +94,7 @@ export function Preloader() {
       return;
     }
     html.style.overflow = 'hidden';
+    setTimeout(() => { html.style.overflow = ''; ready(); setDone(true); }, 6000);
     const paths = Array.from(el.querySelectorAll<SVGPathElement>('.pl2-shape'));
     const word = el.querySelector('.pl2-word');
     const count = el.querySelector<HTMLElement>('.pl2-count');

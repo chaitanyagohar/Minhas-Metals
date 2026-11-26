@@ -388,3 +388,7 @@ html:not(.motion) .pl2 { display: none; }
 .hstage-foot { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 28px; }
 .hstage-foot p { max-width: 46ch; }
 .hstage-foot .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Once the loader is done, nothing may block native (touch) scrolling */
+html.mm-ready, html.mm-ready body { overflow: visible; touch-action: auto; }
+html.mm-ready body { overflow-x: clip; }
