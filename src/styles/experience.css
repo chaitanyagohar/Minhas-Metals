@@ -392,3 +392,14 @@ html:not(.motion) .pl2 { display: none; }
 /* Once the loader is done, nothing may block native (touch) scrolling */
 html.mm-ready, html.mm-ready body { overflow: visible; touch-action: auto; }
 html.mm-ready body { overflow-x: clip; }
+/* Phones and tablets: always allow native swipe scrolling */
+@media (hover: none), (pointer: coarse) {
+  html, body { overflow-y: visible !important; height: auto !important; touch-action: pan-x pan-y pinch-zoom !important; }
+  body *:not(.gview):not(.gview *) { touch-action: pan-x pan-y pinch-zoom !important; }
+  .gview { touch-action: pan-y !important; }
+}
+
+
+/* After the loader: the page must always be scrollable (beats any old loading lock) */
+html.mm-ready { overflow: visible !important; }
+html.mm-ready body { overflow-x: clip !important; overflow-y: visible !important; }
