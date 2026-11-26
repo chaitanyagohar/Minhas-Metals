@@ -56,6 +56,7 @@ export function HeroStage() {
         <p className="fade">A precision sand-casting foundry pouring grey iron, SG iron, steel and aluminium to your drawing. Melt to machined, under one roof.</p>
         <div className="hero-actions fade">
           <Btn href="/contact" className="mag">Request a quote</Btn>
+          <Btn href="/products" variant="light" className="mag">View products</Btn>
         </div>
       </div>
     </section>

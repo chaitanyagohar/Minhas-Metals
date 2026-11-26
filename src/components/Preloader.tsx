@@ -50,12 +50,29 @@ function peanut(a: Pt, b: Pt, R: number, w: number): string {
   ].join(' ');
 }
 
-// Drawn in stacking order: charcoal first, then the two orange shapes on top
+// Exact geometry: identical orange shapes, charcoal shape is a mirror of the first orange one
+const R = 66; // circle radius
+const W = 56; // waist half-width: fuller waist so the shapes nest along their length
+const L = 168; // distance between the two circles of one shape
+const TILT = (20 * Math.PI) / 180;
+const GAP = 128; // shapes just touch, sharing one outline
+const SX = L * Math.sin(TILT);
+const SY = L * Math.cos(TILT);
+const TOP: Pt = [0, 0];
+
 const SHAPES = [
-  { d: peanut([283, 150], [205, 285], 68, 46), fill: '#3A3B3D' },
-  { d: peanut([283, 145], [345, 312], 68, 46), fill: '#F26B21' },
-  { d: peanut([428, 145], [490, 312], 68, 46), fill: '#F26B21' },
+  { d: peanut(TOP, [-SX, SY], R, W), fill: '#3A3B3D' },
+  { d: peanut(TOP, [SX, SY], R, W), fill: '#F26B21' },
+  { d: peanut([GAP, 0], [GAP + SX, SY], R, W), fill: '#F26B21' },
 ];
+
+// Frame calculated from the shapes, so the mark is centred
+const PAD = 12;
+const minX = -SX - R - PAD;
+const maxX = GAP + SX + R + PAD;
+const minY = -R - PAD;
+const maxY = SY + R + PAD;
+const VIEWBOX = `${minX.toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX).toFixed(1)} ${(maxY - minY).toFixed(1)}`;
 
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null);
@@ -93,7 +110,7 @@ export function Preloader() {
     });
     tl.to(paths, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: 0.22 }, 0)
       .to(c, { v: 100, duration: 2.1, ease: 'power1.inOut', onUpdate: () => { if (count) count.textContent = String(Math.round(c.v)).padStart(3, '0'); } }, 0)
-      .to(paths, { fillOpacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.12 }, 1.15)
+      .to(paths, { fill: (_i: number, t: SVGPathElement) => t.dataset.fill ?? '#F26B21', duration: 0.6, ease: 'power2.out', stagger: 0.12 }, 1.15)
       .fromTo(word, { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: 'power3.out' }, 1.35)
       .add(ready, '+=0.3')
       .to(el, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '<');
@@ -107,9 +124,9 @@ export function Preloader() {
 
   return (
     <div ref={root} className="pl2" aria-hidden="true">
-      <svg className="pl2-mark" viewBox="120 60 460 340">
+      <svg className="pl2-mark" viewBox={VIEWBOX}>
         {SHAPES.map((s, i) => (
-          <path key={i} className="pl2-shape" d={s.d} style={{ fill: s.fill }} />
+          <path key={i} className="pl2-shape" d={s.d} data-fill={s.fill} />
         ))}
       </svg>
       <div className="pl2-word-mask">

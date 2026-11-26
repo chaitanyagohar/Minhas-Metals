@@ -47,7 +47,8 @@ export function StatRows({ stats = capacityStats }: { stats?: Stat[] }) {
     <ul ref={root} className="srows">
       {stats.map((s) => (
         <li key={s.label} className="srow" data-r>
-          <p className="srow-num" aria-label={`${fmt(s.v)} ${s.unit}`}>
+          <p className="srow-num">
+            <span className="sr-only">{fmt(s.v)} {s.unit}</span>
             <span data-count={s.v} aria-hidden="true">{fmt(s.v)}</span>
             <small aria-hidden="true">{s.unit}</small>
           </p>
