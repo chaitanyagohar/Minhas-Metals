@@ -38,7 +38,7 @@ export function organizationJsonLd() {
         foundingDate: site.founded,
         description: site.description,
         address: postal(site.headOffice),
-        knowsAbout: ['Sand casting', 'Grey iron castings', 'SG iron castings', 'Steel castings', 'Aluminium castings', 'CNC machining', 'Laser cutting'],
+        knowsAbout: ['Sand casting', 'Grey iron castings', 'SG iron castings', 'Steel castings', 'Aluminium castings', 'Brass castings', 'CNC machining', 'Laser cutting'],
       },
       {
         '@type': 'LocalBusiness',

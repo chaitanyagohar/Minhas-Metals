@@ -30,19 +30,19 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
         const shown = ind.products.filter((p) => productImage(p));
         const others = ind.products.filter((p) => !productImage(p));
         return (
-          <section key={ind.slug} id={ind.slug} className="industry" aria-labelledby={`${ind.slug}-title`}>
+          <section key={ind.slug} id={ind.slug} className={`industry section${idx % 2 ? ' section-alt' : ''}`} aria-labelledby={`${ind.slug}-title`}>
             <div className="container">
               <div className="industry-head">
-                <p className="label">{String(idx + 1).padStart(2, '0')} / {ind.eyebrow}</p>
-                <h2 id={`${ind.slug}-title`} className="xh2">{ind.name}</h2>
+                <p className="eyebrow">{ind.eyebrow}</p>
+                <h2 id={`${ind.slug}-title`} className="h2">{ind.name}</h2>
                 <p className="lead">{ind.intro}</p>
               </div>
               {shown.length > 0 && (
                 <ul className="product-grid">
                   {shown.map((p) => (
-                    <li key={p.slug} data-reveal>
-                      <button type="button" className="product-card" aria-haspopup="dialog" aria-label={`View ${p.name}`} data-cursor="View" onClick={() => open(p, ind)}>
-                        <Media src={productImage(p)} fit={p.fit} alt={`${p.name} casting by Minhas Metals`} label={p.name} ratio="1 / 1" sizes="(min-width: 900px) 25vw, 50vw" />
+                    <li key={p.slug} data-r>
+                      <button type="button" className="product-card" aria-haspopup="dialog" aria-label={`View ${p.name}`} onClick={() => open(p, ind)}>
+                        <Media src={productImage(p)} fit="cover" alt={`${p.name} casting by Minhas Metals`} label={p.name} ratio="1 / 1" sizes="(min-width: 900px) 25vw, 50vw" />
                         <span className="product-name">{p.name}</span>
                         <span className="product-view">{p.gallery?.length ? `View ${p.gallery.length + 1} photos` : 'View part'}</span>
                       </button>
@@ -51,7 +51,7 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
                 </ul>
               )}
               {others.length > 0 && (
-                <p className="also-cast"><span className="label">Also cast to drawing</span>{others.map((p) => p.name).join(' · ')}</p>
+                <p className="also-cast"><span className="small-label">Also cast to drawing</span>{others.map((p) => p.name).join(' · ')}</p>
               )}
             </div>
           </section>
@@ -69,7 +69,7 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
         {sel && (
           <div className="pd-inner">
             <div className="pd-media">
-              <Media src={photos[shot]} fit={shot === 0 ? sel.p.fit : 'cover'} alt={`${sel.p.name} casting by Minhas Metals`} label={sel.p.name} ratio="4 / 3" />
+              <Media src={photos[shot]} fit="cover" alt={`${sel.p.name} casting by Minhas Metals`} label={sel.p.name} ratio="1 / 1" />
               {photos.length > 1 && (
                 <div className="pd-thumbs">
                   {photos.map((src, i) => (
@@ -81,13 +81,13 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
               )}
             </div>
             <div className="pd-body">
-              <p className="label">{sel.i.name}</p>
+              <p className="small-label">{sel.i.name}</p>
               <h3 id="pd-title" className="display-m">{sel.p.name}</h3>
               <p>{sel.p.summary}</p>
-              {sel.p.material && <p className="pd-material"><span className="label">Material</span>{sel.p.material}</p>}
+              {sel.p.material && <p className="pd-material"><span className="small-label">Material</span>{sel.p.material}</p>}
               <p className="muted">Poured to your drawing and grade, shot-blasted and fettled, and machined where the drawing calls for it.</p>
               <div className="pd-actions">
-                <Btn href={`/contact?part=${encodeURIComponent(sel.p.name)}`}>Enquire about this part</Btn>
+                <Btn href={`/contact?part=${encodeURIComponent(sel.p.name)}`} icon="→">Enquire about this part</Btn>
                 <Btn variant="ghost" icon="×" onClick={() => setSel(null)}>Close</Btn>
               </div>
             </div>

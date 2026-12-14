@@ -18,6 +18,7 @@ export interface Industry {
   products: Product[];
 }
 
+// All product photos are cut out and set on the same light-grey sweep (1200 × 1200).
 // Photos showing customer part numbers or brand marks. Set to false to hide them.
 export const SHOW_MARKED = true;
 
@@ -77,11 +78,11 @@ export const industries: Industry[] = [
     intro: 'Bearing housings, die plates, weights, spacers and machined castings for industrial and general engineering equipment.',
     products: [
       { slug: 'impeller-bearing-housings', name: 'Impeller bearing housings', summary: 'Large bearing housings for impeller assemblies.', image: P('impeller-bearing-housing.jpg'), fit: 'contain', material: 'Grey cast iron · 110 kg casting' },
-      { slug: 'die-plates', name: 'Die plates', summary: 'Heavy die plates cast to drawing.', image: P('die-plate.jpg'), fit: 'contain', material: 'Grey cast iron · 65 kg casting' },
+      { slug: 'die-plates', name: 'Die plates', summary: 'Heavy die plates cast to drawing.', material: 'Grey cast iron · 65 kg casting' },
       { slug: 'weights', name: 'Weights', summary: 'Split cast weights made to drawing.', image: P('weight.jpg'), fit: 'contain', marked: true },
       { slug: 'spacers', name: 'Spacers', summary: 'Cast spacer rings made to drawing.', image: P('spacer.jpg'), fit: 'contain' },
       { slug: 'pump-housings', name: 'Pump housings', summary: 'Casings for pumps.', views: V('ph'), image: P('pump-housing.jpg'), fit: 'contain' },
-      { slug: 'bearing-caps', name: 'Bearing caps', summary: 'Caps that clamp and retain bearings.', image: P('tooth-adapters.jpg') },
+      { slug: 'bearing-caps', name: 'Bearing caps', summary: 'Caps that clamp and retain bearings.' },
       { slug: 'wheels', name: 'Wheels', summary: 'Cast wheels, machined in-house to drawing.', image: P('wheels.jpg'), fit: 'contain' },
     ],
   },

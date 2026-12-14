@@ -20,7 +20,7 @@ export function Media({ src, alt, label, ratio = '4 / 3', priority = false, size
   }
   return (
     <div className="media media-placeholder" style={{ aspectRatio: ratio }} role="img" aria-label={`Placeholder for client photo: ${label}`}>
-      <span className="label">Client asset needed</span>
+      <span className="small-label">Client asset needed</span>
       <span className="media-placeholder-text">{label}</span>
     </div>
   );

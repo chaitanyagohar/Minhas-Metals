@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { MouseEventHandler } from 'react';
 
-type Variant = 'primary' | 'light' | 'ghost';
+type Variant = 'primary' | 'outline' | 'outline-light' | 'light' | 'ghost' | 'dark';
 
 interface Props {
   children: string;
@@ -17,27 +17,15 @@ interface Props {
   ariaLabel?: string;
 }
 
-export function Btn({ children, href, variant = 'primary', icon = '→', className = '', download, external, type = 'button', onClick, busy, ariaLabel }: Props) {
-  const cls = `btn btn-${variant} ${className}`.trim();
+export function Btn({ children, href, variant = 'primary', icon, className = '', download, external, type = 'button', onClick, busy, ariaLabel }: Props) {
+  const v = variant === 'ghost' ? 'outline' : variant === 'light' ? 'outline-light' : variant;
+  const cls = `btn btn-${v} ${className}`.trim();
   const inner = (
     <>
-      <span className="btn-m">
-        <span className="btn-r">
-          <span>{children}</span>
-          <span aria-hidden="true">{children}</span>
-        </span>
-      </span>
-      <span className="btn-chip" aria-hidden="true">
-        <span className="btn-m">
-          <span className="btn-r">
-            <span>{icon}</span>
-            <span>{icon}</span>
-          </span>
-        </span>
-      </span>
+      <span>{children}</span>
+      {icon && <span className="btn-icon" aria-hidden="true">{icon}</span>}
     </>
   );
-
   if (href) {
     if (download || external || !href.startsWith('/')) {
       return (

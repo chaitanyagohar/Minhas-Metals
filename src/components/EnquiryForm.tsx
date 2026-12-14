@@ -87,7 +87,7 @@ export function EnquiryForm() {
   if (status === 'success') {
     return (
       <div className="form-success" role="status" tabIndex={-1} ref={successRef}>
-        <p className="label">Enquiry received</p>
+        <p className="small-label">Enquiry received</p>
         <h2 className="display-m">Thank you. We have your enquiry.</h2>
         <p>Our team will reply with a quotation showing tooling cost and lead time separately. For anything urgent, call <a href={site.phone.href}>{site.phone.display}</a>.</p>
         <div><Btn variant="ghost" icon="↺" onClick={() => setStatus('idle')}>Send another enquiry</Btn></div>
@@ -100,7 +100,7 @@ export function EnquiryForm() {
       <h2 id="form-title" className="sr-only">Request a quotation</h2>
       {part && (
         <div className="part-chip">
-          <span className="label">Enquiring about</span>
+          <span className="small-label">Enquiring about</span>
           <strong>{part}</strong>
         </div>
       )}

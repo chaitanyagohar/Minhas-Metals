@@ -14,21 +14,20 @@ interface Props {
 
 export function PageHero({ eyebrow, title, lead, crumbs, image, children }: Props) {
   return (
-    <section className="phero" data-theme="dark">
-      {image && (
-        <div className="phero-bg" aria-hidden="true">
-          <Image src={image.src} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover' }} />
-          <div className="phero-shade" />
-        </div>
-      )}
-      <div className="container phero-in front">
-        <Breadcrumbs items={crumbs} />
+    <section className="phero">
+      <div className={`container phero-grid${image ? '' : ' phero-solo'}`}>
         <div className="phero-copy">
-          <p className="label">{eyebrow}</p>
+          <Breadcrumbs items={crumbs} />
+          <p className="eyebrow">{eyebrow}</p>
           <h1 className="phero-title">{title}</h1>
           <p className="phero-lead">{lead}</p>
           {children}
         </div>
+        {image && (
+          <div className="phero-media">
+            <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 960px) 40vw, 100vw" style={{ objectFit: 'cover' }} />
+          </div>
+        )}
       </div>
     </section>
   );

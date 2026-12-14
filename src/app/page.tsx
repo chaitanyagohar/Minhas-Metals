@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
-import { HeroStage } from '@/components/home/HeroStage';
-import { HomeAbout } from '@/components/home/HomeAbout';
-import { HomeProducts } from '@/components/home/HomeProducts';
-import { ProcessGallery } from '@/components/home/ProcessGallery';
-import { WhyUs } from '@/components/home/WhyUs';
+import { Hero } from '@/components/home/Hero';
+import { HomeIntro } from '@/components/home/HomeIntro';
+import { Services } from '@/components/home/Services';
+import { Industries } from '@/components/home/Industries';
+import { Process } from '@/components/home/Process';
+import { Clients } from '@/components/Clients';
 import { ClosingCta } from '@/components/ClosingCta';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Minhas Metals | Grey Iron, SG Iron and Steel Castings Foundry in Punjab' },
+  title: { absolute: 'Minhas Metals | Grey Iron, SG Iron, Steel, Aluminium and Brass Castings, Punjab' },
   description: site.description,
   alternates: { canonical: '/' },
 };
@@ -16,11 +17,12 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HeroStage />
-      <HomeAbout />
-      <HomeProducts />
-      <ProcessGallery />
-      <WhyUs />
+      <Hero />
+      <HomeIntro />
+      <Services />
+      <Industries />
+      <Process />
+      <Clients />
       <ClosingCta />
     </>
   );
