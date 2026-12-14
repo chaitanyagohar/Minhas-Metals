@@ -1,16 +1,15 @@
-import Image from 'next/image';
 import { pageMetadata } from '@/lib/seo';
-import { infrastructure, qualityChecks, tolerance } from '@/content/capabilities';
+import { infrastructure, tolerance } from '@/content/capabilities';
 import { media } from '@/content/media';
-import { materialsText } from '@/content/site';
 import { PageHero } from '@/components/PageHero';
 import { GradesTable } from '@/components/GradesTable';
-import { Eyebrow } from '@/components/Spec';
+import { Media } from '@/components/Media';
+import { QualityBlock } from '@/components/QualityBlock';
 import { ClosingCta } from '@/components/ClosingCta';
 
 export const metadata = pageMetadata({
   title: 'Foundry Capabilities: Grades, Tolerances and Infrastructure',
-  description: `Induction melting, machine and hand moulding, CNC machining and 6 kW laser cutting. Castings in ${materialsText}.`,
+  description: 'Induction melting, machine and hand moulding to 450 kg, in-house heat treatment, CNC machining and 6 kW laser cutting. Grey iron, SG iron, steel and aluminium.',
   path: '/capabilities',
 });
 
@@ -19,56 +18,56 @@ export default function CapabilitiesPage() {
     <>
       <PageHero
         eyebrow="Capabilities"
-        title={<>From melt to <span className="accent">machined.</span></>}
-        lead="The machinery, grades and quality checks behind every casting we ship."
+        title={<>From melt to <span className="accent-text">machined.</span></>}
+        lead="Induction melting, machine and hand moulding, shot blasting, CNC machining, and 6 kW fibre laser and plasma cutting at our works in Dera Bassi, Punjab."
         crumbs={[{ name: 'Capabilities', path: '/capabilities' }]}
-        image={media.furnace}
+        image={media.cnc}
       />
-      <section className="section" aria-labelledby="infra-title">
+      <section className="section" data-theme="light" aria-labelledby="infra-title">
         <div className="container">
-          <div className="head" data-r>
-            <Eyebrow>Infrastructure</Eyebrow>
-            <h2 id="infra-title" className="h2">Plant and machinery.</h2>
+          <div className="section-head split">
+            <div>
+              <p className="label">Infrastructure</p>
+              <h2 id="infra-title" className="xh2" data-r>The plant behind every casting.</h2>
+            </div>
+            <p className="lead" data-r>The machine moulding line and automatic sand plant give steady output on repeat orders, while the hand moulding floor takes single pieces up to 450 kg.</p>
           </div>
-          <dl className="spec-list" data-r>
+          <dl className="spec-list">
             {infrastructure.map((i) => (
-              <div key={i.name}>
-                <dt>{i.name}</dt>
-                <dd>{i.spec}{i.upcoming && <span className="badge">Coming soon</span>}</dd>
-              </div>
+              <div key={i.name} data-reveal><dt>{i.name}</dt><dd>{i.spec}{i.upcoming && <span className="soon">Coming soon</span>}</dd></div>
             ))}
           </dl>
         </div>
       </section>
-      <section className="section section-alt" aria-labelledby="grades-title">
+      <section className="section section-alt" data-theme="light" aria-labelledby="grades-title">
         <div className="container">
-          <div className="head" data-r>
-            <Eyebrow>Metals and grades</Eyebrow>
-            <h2 id="grades-title" className="h2">Poured to your grade and standard.</h2>
-            <p className="muted">Other grades are poured to order against a drawing. General tolerance class {tolerance.range} to {tolerance.standard}.</p>
+          <div className="section-head split">
+            <div>
+              <p className="label">Metals and grades</p>
+              <h2 id="grades-title" className="xh2" data-r>Poured to your grade and standard.</h2>
+            </div>
+            <p className="lead" data-r>Other grades are poured to order against a drawing. General tolerance class {tolerance.range} to {tolerance.standard}.</p>
           </div>
-          <div data-r><GradesTable /></div>
+          <GradesTable />
         </div>
       </section>
-      <section id="quality" className="section" aria-labelledby="q-title">
-        <div className="container split">
-          <figure className="photo" data-r>
-            <Image src={media.lab.src} alt={media.lab.alt} fill sizes="(min-width: 900px) 50vw, 100vw" style={{ objectFit: 'cover' }} />
-          </figure>
-          <div data-r>
-            <Eyebrow>Quality assurance</Eyebrow>
-            <h2 id="q-title" className="h2">Every heat verified in-house.</h2>
-            <ul className="checks">
-              {qualityChecks.map((q) => (
-                <li key={q.name}>
-                  <h3>{q.name}</h3>
-                  <p>{q.detail}</p>
-                </li>
-              ))}
-            </ul>
+      <section className="section" data-theme="light" aria-labelledby="finish-title">
+        <div className="container split-block">
+          <div className="prose">
+            <p className="label">Finishing and fabrication</p>
+            <h2 id="finish-title" className="xh2" data-r>Shot-blasted, fettled and machined.</h2>
+            <p>Castings leave the foundry shot-blasted in our tumbler and fettled, and machined on our CNC turning centre where the drawing calls for it.</p>
+            <p>A 6 kW fibre laser and plasma cutting support our fabrication work.</p>
           </div>
+          <div data-reveal="clip"><Media src={media.cnc.src} alt={media.cnc.alt} label="CNC turning centre" ratio="4 / 3" /></div>
         </div>
       </section>
+      <QualityBlock
+        id="quality"
+        eyebrow="Quality assurance"
+        title="Every heat verified in-house."
+        body="Our metallurgical testing laboratory verifies every heat before it leaves the floor, which is why a rejection on our floor rarely becomes a rejection on yours."
+      />
       <ClosingCta />
     </>
   );

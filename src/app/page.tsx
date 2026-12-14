@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
-import { Hero } from '@/components/home/Hero';
-import { HomeIntro } from '@/components/home/HomeIntro';
-import { Services } from '@/components/home/Services';
-import { Industries } from '@/components/home/Industries';
-import { Process } from '@/components/home/Process';
-import { Clients } from '@/components/Clients';
+import { HeroStage } from '@/components/home/HeroStage';
+import { HomeAbout } from '@/components/home/HomeAbout';
+import { HomeProducts } from '@/components/home/HomeProducts';
+import { ProcessGallery } from '@/components/home/ProcessGallery';
+import { WhyUs } from '@/components/home/WhyUs';
 import { ClosingCta } from '@/components/ClosingCta';
+import { Clients } from '@/components/Clients';
 
 export const metadata: Metadata = {
   title: { absolute: 'Minhas Metals | Grey Iron, SG Iron, Steel, Aluminium and Brass Castings, Punjab' },
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <HomeIntro />
-      <Services />
-      <Industries />
-      <Process />
+      <HeroStage />
+      <HomeAbout />
+      <HomeProducts />
+      <ProcessGallery />
+      <WhyUs />
       <Clients />
       <ClosingCta />
     </>

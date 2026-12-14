@@ -2,6 +2,8 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from './Breadcrumbs';
 import type { MediaItem } from '@/content/media';
+import { site } from '@/content/site';
+import { Btn } from './Btn';
 
 interface Props {
   eyebrow: string;
@@ -10,24 +12,32 @@ interface Props {
   crumbs: { name: string; path: string }[];
   image?: MediaItem;
   children?: ReactNode;
+  actions?: boolean;
 }
 
-export function PageHero({ eyebrow, title, lead, crumbs, image, children }: Props) {
+export function PageHero({ eyebrow, title, lead, crumbs, image, children, actions = true }: Props) {
   return (
-    <section className="phero">
-      <div className={`container phero-grid${image ? '' : ' phero-solo'}`}>
+    <section className="phero" data-theme="dark">
+      {image && (
+        <div className="phero-bg" aria-hidden="true">
+          <Image src={image.src} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover' }} />
+          <div className="phero-shade" />
+        </div>
+      )}
+      <div className="container phero-in front">
+        <Breadcrumbs items={crumbs} />
         <div className="phero-copy">
-          <Breadcrumbs items={crumbs} />
-          <p className="eyebrow">{eyebrow}</p>
+          <p className="label">{eyebrow}</p>
           <h1 className="phero-title">{title}</h1>
           <p className="phero-lead">{lead}</p>
+          {actions && (
+            <div className="hero-actions phero-actions">
+              <Btn href="/contact" className="mag">Request a quote</Btn>
+              <Btn href={site.catalogueHref} variant="light" icon="↓" download className="mag">Download catalogue</Btn>
+            </div>
+          )}
           {children}
         </div>
-        {image && (
-          <div className="phero-media">
-            <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 960px) 40vw, 100vw" style={{ objectFit: 'cover' }} />
-          </div>
-        )}
       </div>
     </section>
   );

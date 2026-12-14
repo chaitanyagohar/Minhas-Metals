@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero eyebrow="Legal" title="Privacy notice" lead="Last updated November 2026." crumbs={[{ name: 'Privacy notice', path: '/privacy' }]} />
+      <PageHero actions={false} eyebrow="Legal" title="Privacy notice" lead="Last updated November 2026." crumbs={[{ name: 'Privacy notice', path: '/privacy' }]} />
       <section className="section" data-theme="light" data-st="- - hide none">
         <div className="container prose legal">
           <h2 className="display-s">Who we are</h2>

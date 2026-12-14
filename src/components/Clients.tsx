@@ -1,15 +1,14 @@
 import { clients } from '@/content/clients';
-import { Eyebrow } from './Spec';
 
-export function Clients() {
+export function Clients({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
   return (
-    <section className="section section-tight" aria-labelledby="clients-title">
-      <div className="container">
-        <div className="head head-center" data-r>
-          <Eyebrow>Customers</Eyebrow>
-          <h2 id="clients-title" className="h3">Trusted by contractors and OEMs across India.</h2>
+    <section className={`clients clients-${theme}`} data-theme={theme} data-st="- - hide none" aria-labelledby="clients-title">
+      <div className="container front">
+        <div className="clients-head" data-r>
+          <p className="label">Customers</p>
+          <h2 id="clients-title" className="clients-title">Trusted by contractors and OEMs across India.</h2>
         </div>
-        <ul className="logos" data-r>
+        <ul className="clients-grid" data-r>
           {clients.map((c) => (
             <li key={c.file}>
               {/* eslint-disable-next-line @next/next/no-img-element */}

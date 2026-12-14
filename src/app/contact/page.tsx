@@ -14,24 +14,34 @@ export default function ContactPage() {
   const mapQuery = encodeURIComponent(`${site.legalName}, ${formatAddress(site.works)}`);
   return (
     <>
-      <PageHero
+      <PageHero actions={false}
         eyebrow="Contact and quotation"
-        title={<>Request a <span className="accent">quotation.</span></>}
+        title={<>Send a drawing. <span className="accent-text">Get a real number.</span></>}
         lead="Share your drawing with the grade, the annual volume and a target price. You will get a quotation with tooling cost and lead time shown separately."
         crumbs={[{ name: 'Contact', path: '/contact' }]}
-        image={media.cnc}
+        image={media.drawing}
       />
-      <section className="section">
+      <section className="section" data-theme="light">
         <div className="container contact-grid">
-          <div className="form-card"><EnquiryForm /></div>
-          <aside aria-label="Contact details" className="contact-side">
-            <dl className="contact-list">
-              <div><dt>Call</dt><dd><a href={site.phone.href}>{site.phone.display}</a></dd></div>
-              <div><dt>WhatsApp</dt><dd><a href={whatsappHref} target="_blank" rel="noopener noreferrer">Chat with us</a></dd></div>
-              <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-              <div><dt>{site.works.label}</dt><dd><address>{formatAddress(site.works)}</address></dd></div>
-              <div><dt>{site.headOffice.label}</dt><dd><address>{formatAddress(site.headOffice)}</address></dd></div>
-            </dl>
+          <EnquiryForm />
+          <aside aria-label="Contact details">
+            <div className="contact-block">
+              <h2 className="label">Call or WhatsApp</h2>
+              <p><a href={site.phone.href} className="contact-big">{site.phone.display}</a></p>
+              <p><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="text-link">Chat on WhatsApp</a></p>
+            </div>
+            <div className="contact-block">
+              <h2 className="label">Email</h2>
+              <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+            </div>
+            <div className="contact-block">
+              <h2 className="label">{site.works.label}</h2>
+              <address>{formatAddress(site.works)}</address>
+            </div>
+            <div className="contact-block">
+              <h2 className="label">{site.headOffice.label}</h2>
+              <address>{formatAddress(site.headOffice)}</address>
+            </div>
             <iframe className="map" title="Map showing the Minhas Metals works at Dera Bassi, Punjab" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </aside>
         </div>
