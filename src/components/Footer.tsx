@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { formatAddress, nav, site } from '@/content/site';
-import { FitWordmark } from './FitWordmark';
 import { Btn } from './Btn';
 
 export function Footer() {
@@ -40,7 +39,6 @@ export function Footer() {
         <p>Precision sand-casting foundry, Dera Bassi, Punjab.</p>
       </div>
       <div className="container">
-        <FitWordmark />
       </div>
     </footer>
   );

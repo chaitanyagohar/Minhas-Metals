@@ -1,6 +1,5 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { productImage, type Industry, type Product } from '@/content/products';
 import { Media } from './Media';
@@ -51,7 +50,6 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
                   ))}
                 </ul>
               )}
-              <p className="ind-cta"><Link href={`/contact?part=${encodeURIComponent(ind.name + ' part')}`}>Need a part like these? Send your drawing <span aria-hidden="true">→</span></Link></p>
               {others.length > 0 && (
                 <p className="also-cast"><span className="label">Also cast to drawing</span>{others.map((p) => p.name).join(' · ')}</p>
               )}

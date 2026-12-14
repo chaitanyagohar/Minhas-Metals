@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { site } from '@/content/site';
 import { HeroStage } from '@/components/home/HeroStage';
 import { HomeAbout } from '@/components/home/HomeAbout';
+import { StatsMarquee } from '@/components/home/StatsMarquee';
 import { HomeProducts } from '@/components/home/HomeProducts';
 import { ProcessGallery } from '@/components/home/ProcessGallery';
 import { WhyUs } from '@/components/home/WhyUs';
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HeroStage />
+      <StatsMarquee />
       <HomeAbout />
       <HomeProducts />
       <ProcessGallery />

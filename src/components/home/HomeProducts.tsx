@@ -15,7 +15,7 @@ const cards: Record<string, { src: string; alt: string }> = {
 export function HomeProducts() {
   const industries = resolvedIndustries();
   return (
-    <section className="hprod" data-theme="dark" data-st="- - hide none" aria-labelledby="hprod-title">
+    <section className="hprod hprod-light" data-theme="light" data-st="- - hide none" aria-labelledby="hprod-title">
       <div className="container front">
         <div className="hprod-head">
           <div>
@@ -23,14 +23,14 @@ export function HomeProducts() {
             <h2 id="hprod-title" className="xh2">Poured for five industries.</h2>
             <p className="hprod-lead">A few of the parts we cast to customer drawings and grades.</p>
           </div>
-          <Btn href="/products" variant="light">All products</Btn>
+          <Btn href="/products" variant="ghost">All products</Btn>
         </div>
         <div className="hprod-grid">
           {industries.map((ind, i) => {
             const c = cards[ind.slug];
             if (!c) return null;
             return (
-              <Link key={ind.slug} href={`/products#${ind.slug}`} className="hprod-card" data-cursor="View" data-r>
+              <Link key={ind.slug} href={`/products#${ind.slug}`} className="hprod-card" data-r>
                 <div className="hprod-img">
                   <Image src={c.src} alt={c.alt} fill sizes="(min-width: 900px) 33vw, 100vw" style={{ objectFit: 'cover' }} />
                 </div>

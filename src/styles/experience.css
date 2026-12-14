@@ -484,3 +484,128 @@ html.motion.mm-ready .hstage-v2 .ht-word { animation: none; }
   body { padding-bottom: 56px; }
 }
 @media (max-width: 900px) { .hstage-copy .label { padding-right: 38vw; } }
+
+/* Minimal pass: no 3D part, hero copy spans the width, calm "Why us" */
+.hstage-v2 .hstage-main { grid-template-columns: minmax(0, 1fr); }
+.hstage-v2 .hstage-shade { background: linear-gradient(90deg, rgba(14, 14, 14, 0.88) 0%, rgba(14, 14, 14, 0.55) 55%, rgba(14, 14, 14, 0.25) 100%), linear-gradient(180deg, rgba(14, 14, 14, 0.35) 0%, rgba(14, 14, 14, 0) 30%, rgba(14, 14, 14, 0.85) 100%); }
+@media (max-width: 900px) { .hstage-copy .label { padding-right: 0; } }
+.why-calm { background: var(--paper-2); color: var(--ink); }
+.why-calm .label { color: var(--orange-ink); }
+.why-calm .why-reasons li { border-top-color: var(--ink); }
+.why-calm .why-reasons li .label { color: var(--orange-ink); }
+.why-calm .why-reasons p { color: var(--ink-2); }
+.hstage-v2 .hstage-media { left: 40%; }
+.hstage-v2 .hstage-shade { background: linear-gradient(90deg, var(--night) 0%, var(--night) 38%, rgba(14, 14, 14, 0.55) 52%, rgba(14, 14, 14, 0.1) 75%), linear-gradient(180deg, rgba(14, 14, 14, 0) 55%, rgba(14, 14, 14, 0.9) 100%); }
+@media (max-width: 900px) {
+  .hstage-v2 .hstage-media { left: 0; }
+  .hstage-v2 .hstage-shade { background: linear-gradient(90deg, rgba(14, 14, 14, 0.88), rgba(14, 14, 14, 0.6)), linear-gradient(180deg, rgba(14, 14, 14, 0) 50%, rgba(14, 14, 14, 0.9) 100%); }
+}
+
+/* Second minimal pass: smaller type, fewer dark blocks, nothing floating on desktop */
+.hstage-h1 { font-size: clamp(48px, 6vw, 104px); letter-spacing: -0.045em; }
+.xh2 { font-size: clamp(32px, 3.6vw, 56px); letter-spacing: -0.035em; }
+.statement-text { font-size: clamp(28px, 3.2vw, 50px); letter-spacing: -0.03em; max-width: 22em; }
+.xcta-title { font-size: clamp(40px, 5vw, 84px) !important; letter-spacing: -0.04em; }
+.hfacts dd { font-size: clamp(28px, 2.8vw, 42px); }
+.habout, .hprod, .pgrid, .why, .clients, .xcta { padding-block: clamp(72px, 8vw, 120px); }
+.habout-top { padding-bottom: clamp(48px, 5vw, 72px); }
+
+.hprod-light { background: #fff; color: var(--ink); }
+.hprod-light .label, .hprod-light .hprod-num { color: var(--orange-ink); }
+.hprod-light .hprod-lead { color: var(--ink-2); }
+.hprod-light .hprod-list { border-top-color: var(--line); }
+.hprod-light .hprod-list li { color: var(--ink-2); border-bottom-color: var(--line); }
+.hprod-light .hprod-card h3 { font-size: clamp(22px, 1.8vw, 28px); }
+.hprod-light .hprod-cta { border-color: var(--line); }
+.hprod-light .hprod-cta p { font-size: clamp(20px, 1.8vw, 26px); }
+
+.pgrid { background: var(--paper); color: var(--ink); }
+.pgrid-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); margin-top: clamp(40px, 5vw, 64px); }
+.pgrid-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 18px; background: var(--paper-2); }
+.pgrid h3 { margin: 8px 0 6px; font-family: var(--font-d); font-weight: 500; font-size: 21px; letter-spacing: -0.02em; }
+.pgrid-p { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 900px) { .pgrid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pgrid-list { grid-template-columns: 1fr; } }
+.why-calm { background: var(--paper-2); }
+.clients-light { background: #fff; }
+
+/* Hero without the label and the facts strip: bigger, vertically centred content */
+.hstage-v2 { grid-template-rows: 1fr; min-height: calc(100svh - var(--header-h, 72px)); }
+.hstage-v2 .hstage-main { align-content: center; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(56px, 8vw, 112px); }
+.hstage-v2 .hstage-h1 { font-size: clamp(64px, 9vw, 168px); line-height: 0.9; }
+.hstage-v2 .hstage-lead { max-width: 30ch; margin-top: clamp(28px, 3vw, 40px); font-size: clamp(19px, 1.7vw, 26px); }
+.hstage-v2 .hero-actions { margin-top: clamp(32px, 3.5vw, 48px); }
+.hstage-v2 .hero-actions .btn { min-height: 58px; font-size: 17px; }
+
+/* Key figures ticker, right under the hero */
+.smq { background: var(--night); color: var(--light); border-top: 1px solid rgba(242, 240, 235, 0.12); overflow: hidden; }
+.smq-track { display: flex; width: max-content; animation: smq 38s linear infinite; }
+.smq:hover .smq-track { animation-play-state: paused; }
+.smq-row { display: flex; flex: none; }
+.smq-row li { display: flex; align-items: baseline; gap: 12px; padding: 26px 0 26px 40px; white-space: nowrap; }
+.smq-row strong { font-family: var(--font-d); font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.04em; color: var(--orange); }
+.smq-row span { font-family: var(--font-m); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #cfcac1; }
+.smq-row i { align-self: center; width: 6px; height: 6px; margin-left: 28px; border-radius: 50%; background: rgba(242, 240, 235, 0.35); }
+@keyframes smq { to { transform: translateX(-33.333%); } }
+@media (prefers-reduced-motion: reduce) { .smq-track { animation: none; flex-wrap: wrap; width: auto; } .smq-row[aria-hidden] { display: none; } }
+
+/* One small green WhatsApp button; no sticky bar */
+.mcta { display: none !important; }
+body { padding-bottom: 0 !important; }
+.wa-mini { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); transition: transform 0.25s var(--ease); }
+.wa-mini:hover { transform: scale(1.06); }
+.wa-mini svg { width: 24px; height: 24px; }
+@media (max-width: 760px) { .wa-mini { width: 44px; height: 44px; right: 14px; bottom: 14px; } .wa-mini svg { width: 22px; height: 22px; } }
+.hstage-v2 .hstage-lead { max-width: 36ch; }
+.hstage-v2 .hstage-h1 { letter-spacing: -0.05em; }
+
+/* Phones: content-height hero, big headline, photo visible, buttons side by side under the text */
+@media (max-width: 760px) {
+  .hstage-v2 { display: block; min-height: 0; }
+  .hstage-v2 .hstage-main { display: block; padding-top: 56px; padding-bottom: 48px; }
+  .hstage-v2 .hstage-h1 { font-size: clamp(52px, 15.5vw, 92px); line-height: 0.92; }
+  .hstage-v2 .hstage-lead { font-size: 18px; max-width: 32ch; margin-top: 22px; }
+  .hstage-v2 .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .hstage-v2 .hero-actions .btn { min-height: 48px; font-size: 15px; padding-left: 16px; }
+  .hstage-v2 .hstage-media img { object-position: 72% 50% !important; }
+  .hstage-v2 .hstage-shade { background: linear-gradient(180deg, rgba(14, 14, 14, 0.82) 0%, rgba(14, 14, 14, 0.62) 55%, rgba(14, 14, 14, 0.8) 100%) !important; }
+}
+@media (max-width: 420px) {
+  .hstage-v2 .hero-actions { gap: 8px; flex-wrap: nowrap; }
+  .hstage-v2 .hero-actions .btn { min-height: 46px; font-size: 14px; padding-left: 14px; gap: 8px; padding-right: 5px; }
+  .hstage-v2 .hero-actions .btn-chip { width: 34px; height: 34px; }
+}
+
+/* Phones, final: full-screen hero; the pour photo shows clearly at the top, the text sits at the bottom */
+@media (max-width: 760px) {
+  .hstage-v2 { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - var(--header-h, 72px) - 76px); }
+  .hstage-v2 .hstage-main { padding-top: 120px; padding-bottom: 36px; }
+  .hstage-v2 .hstage-media img { object-position: 68% 30% !important; }
+  .hstage-v2 .hstage-shade { background: linear-gradient(180deg, rgba(14, 14, 14, 0.25) 0%, rgba(14, 14, 14, 0.15) 25%, rgba(14, 14, 14, 0.75) 52%, rgba(14, 14, 14, 0.96) 75%, var(--night) 100%) !important; }
+}
+
+/* Type: Schibsted Grotesk everywhere, bold headings with normal tracking, no typewriter labels */
+html:root { --font-d: var(--font-sans), Arial, sans-serif; --font-m: var(--font-sans), Arial, sans-serif; }
+.hstage-h1, .xh2, .phero-title, .xcta-title, .clients-title, .display-hero, .display-xl, .display-l, .display-m, .display-s, .industry-name { font-weight: 700 !important; letter-spacing: -0.025em !important; }
+.hstage-v2 .hstage-h1 { letter-spacing: -0.03em !important; line-height: 0.95; }
+.statement-text { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.hprod-card h3, .why-reasons h3, .pgrid h3, .product-name, .stat-value, .hprod-cta p { font-weight: 600; letter-spacing: -0.015em; }
+.smq-row strong, .hfacts dd { font-weight: 700; letter-spacing: -0.02em; }
+.label, .smq-row span, .sw, .hprod-num, .breadcrumbs, .nav-link, .menu-label { font-family: var(--font-sans), Arial, sans-serif !important; font-weight: 600; letter-spacing: 0.08em; }
+.smq-row span { font-weight: 500; letter-spacing: 0.06em; }
+.logo-word { font-weight: 700; letter-spacing: 0; }
+
+/* Oswald for headings, big figures and small labels; Schibsted Grotesk for reading text */
+html:root { --font-d: var(--font-display), 'Arial Narrow', Arial, sans-serif; --font-m: var(--font-display), 'Arial Narrow', Arial, sans-serif; }
+.hstage-h1, .xh2, .phero-title, .xcta-title, .clients-title, .display-hero, .display-xl, .display-l, .display-m, .display-s, .industry-name, .statement-text,
+.hprod-card h3, .why-reasons h3, .pgrid h3, .product-name, .stat-value, .hprod-cta p, .smq-row strong, .logo-word {
+  font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important;
+}
+.hstage-h1, .phero-title, .xcta-title { line-height: 1.02 !important; }
+.hstage-v2 .hstage-h1 { font-size: clamp(64px, 9.4vw, 176px); text-transform: uppercase; letter-spacing: 0.005em !important; }
+.xh2 { line-height: 1.05; }
+.statement-text { font-weight: 500 !important; line-height: 1.2; }
+.hprod-card h3, .why-reasons h3, .pgrid h3, .product-name { font-weight: 500 !important; }
+.label, .smq-row span, .hprod-num, .breadcrumbs { font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif !important; font-weight: 500; letter-spacing: 0.1em; }
+.logo-word { text-transform: uppercase; letter-spacing: 0.02em !important; }
+@media (max-width: 760px) { .hstage-v2 .hstage-h1 { font-size: clamp(54px, 16vw, 96px); } }

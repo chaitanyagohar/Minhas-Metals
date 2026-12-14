@@ -15,7 +15,7 @@ interface Props {
   actions?: boolean;
 }
 
-export function PageHero({ eyebrow, title, lead, crumbs, image, children, actions = true }: Props) {
+export function PageHero({ eyebrow, title, lead, crumbs, image, children, actions = false }: Props) {
   return (
     <section className="phero" data-theme="dark">
       {image && (

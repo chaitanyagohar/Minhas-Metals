@@ -25,7 +25,6 @@ export function HomeAbout() {
           </div>
         </div>
         <div className="habout-actions" data-r>
-          <Btn href="/contact">Get a quote for your part</Btn>
           <Btn href="/about" variant="ghost">More about us</Btn>
         </div>
       </div>

@@ -4,18 +4,10 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { media } from '@/content/media';
-import { materialsText, site, whatsappHref } from '@/content/site';
+import { materialsText } from '@/content/site';
 import { Btn } from '@/components/Btn';
 
 type ReadyWindow = Window & { __mmReady?: boolean };
-
-// The one place the key numbers appear on the home page.
-const facts = [
-  { v: `${site.facts.castingTonsPerMonth}`, u: 't / month', l: 'Casting capacity' },
-  { v: `${site.facts.fabricationTonsPerMonth}`, u: 't / month', l: 'Fabrication' },
-  { v: `${site.facts.maxPieceKg}`, u: 'kg', l: 'Largest single piece' },
-  { v: site.facts.facilitySqFt, u: 'sq ft', l: 'Facility at Dera Bassi' },
-];
 
 export function HeroStage() {
   const root = useRef<HTMLElement>(null);
@@ -42,16 +34,15 @@ export function HeroStage() {
   }, []);
 
   return (
-    <section ref={root} className="hstage hstage-v2" data-theme="dark" data-st="sprocket solid hero none" aria-labelledby="hero-title">
+    <section ref={root} className="hstage hstage-v2" data-theme="dark" data-st="- - hide none" aria-labelledby="hero-title">
       <div className="hstage-bg" aria-hidden="true">
         <div className="hstage-media">
-          <Image src={media.hero.src} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover' }} />
+          <Image src="/images/facility/pour-hero.jpg" alt="" fill priority sizes="(min-width: 900px) 60vw, 100vw" style={{ objectFit: 'cover', objectPosition: '40% 50%' }} />
         </div>
         <div className="hstage-shade" />
       </div>
       <div className="container hstage-main front">
         <div className="hstage-copy">
-          <p className="label fade">Precision sand-casting foundry · Dera Bassi, Punjab</p>
           <h1 id="hero-title" className="hstage-h1">
             <span className="ht-line"><span className="ht-word">Stronger parts.</span></span>
             <span className="ht-line o"><span className="ht-word">Longer life.</span></span>
@@ -59,20 +50,9 @@ export function HeroStage() {
           <p className="hstage-lead fade">Castings in {materialsText}, poured to your drawing and machined in-house for OEMs.</p>
           <div className="hero-actions fade">
             <Btn href="/contact" className="mag">Request a quote</Btn>
-            <Btn href={whatsappHref} variant="light" icon="↗" external className="mag">WhatsApp us</Btn>
+            <Btn href="/products" variant="light" className="mag">Explore products</Btn>
           </div>
         </div>
-        <span id="stage-anchor" className="hero-anchor" aria-hidden="true" />
-      </div>
-      <div className="container front">
-        <dl className="hfacts fade">
-          {facts.map((f) => (
-            <div key={f.l}>
-              <dt className="label">{f.l}</dt>
-              <dd><span>{f.v}</span> <small>{f.u}</small></dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

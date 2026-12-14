@@ -14,7 +14,7 @@ export default function ContactPage() {
   const mapQuery = encodeURIComponent(`${site.legalName}, ${formatAddress(site.works)}`);
   return (
     <>
-      <PageHero actions={false}
+      <PageHero
         eyebrow="Contact and quotation"
         title={<>Send a drawing. <span className="accent-text">Get a real number.</span></>}
         lead="Share your drawing with the grade, the annual volume and a target price. You will get a quotation with tooling cost and lead time shown separately."

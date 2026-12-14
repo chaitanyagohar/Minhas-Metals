@@ -7,13 +7,11 @@ import { site } from '@/content/site';
 import { organizationJsonLd } from '@/lib/seo';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { MotionProvider } from '@/components/MotionProvider';
 import { JsonLd } from '@/components/JsonLd';
 import { Analytics } from '@/components/Analytics';
 import { Preloader } from '@/components/Preloader';
-import { MobileCta } from '@/components/MobileCta';
-import { Stage } from '@/components/stage/Stage';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -42,12 +40,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Preloader />
         <a className="skip" href="#main">Skip to content</a>
         <MotionProvider />
-        <Stage />
         <Header />
         <main id="main" className="site-main">{children}</main>
         <Footer />
         <WhatsAppButton />
-        <MobileCta />
         <JsonLd data={organizationJsonLd()} />
         <Analytics />
       </body>
