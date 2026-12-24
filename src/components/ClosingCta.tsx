@@ -8,12 +8,12 @@ export function ClosingCta() {
       <span id="cta-anchor" className="cta-anchor" aria-hidden="true" />
       <div className="container xcta-wrap front">
         <div className="xcta-main" data-r>
-          <p className="label">Request a quote</p>
-          <h2 id="cta-title" className="xcta-title">Send a drawing.<br /><span>Get a real number.</span></h2>
+          <p className="label">Enquiries</p>
+          <h2 id="cta-title" className="xcta-title">Discuss your casting<br /><span>requirement.</span></h2>
           <p className="xcta-copy">{rfqReturns}</p>
           <div className="hero-actions">
-            <Btn href="/contact" className="mag">Send your drawing</Btn>
-            <Btn href={whatsappHref} variant="light" icon="↗" external className="mag">WhatsApp us</Btn>
+            <Btn href="/contact" className="mag">Request a quotation</Btn>
+            <Btn href={whatsappHref} variant="light" icon="↗" external className="mag">Enquire on WhatsApp</Btn>
           </div>
         </div>
         <ol className="xcta-row" data-r>

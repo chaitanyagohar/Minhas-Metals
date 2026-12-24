@@ -6,7 +6,7 @@ export function Clients({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
       <div className="container front">
         <div className="clients-head" data-r>
           <p className="label">Customers</p>
-          <h2 id="clients-title" className="clients-title">Trusted by contractors and OEMs across India.</h2>
+          <h2 id="clients-title" className="clients-title">Our customers include leading contractors and OEMs in India.</h2>
         </div>
         <ul className="clients-grid" data-r>
           {clients.map((c) => (

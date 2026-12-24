@@ -73,14 +73,14 @@ export function EnquiryForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (data.errors) setErrors(data.errors);
-        throw new Error(data.message || 'Your enquiry could not be sent. Try again.');
+        throw new Error(data.message || 'Your enquiry could not be sent. Please try again.');
       }
       form.reset();
       setFileName('');
       setStatus('success');
     } catch (err) {
       setStatus('error');
-      setMessage(err instanceof Error ? err.message : 'Your enquiry could not be sent. Try again.');
+      setMessage(err instanceof Error ? err.message : 'Your enquiry could not be sent. Please try again.');
     }
   }
 
@@ -88,9 +88,9 @@ export function EnquiryForm() {
     return (
       <div className="form-success" role="status" tabIndex={-1} ref={successRef}>
         <p className="label">Enquiry received</p>
-        <h2 className="display-m">Thank you. We have your enquiry.</h2>
-        <p>Our team will reply with a quotation showing tooling cost and lead time separately. For anything urgent, call <a href={site.phone.href}>{site.phone.display}</a>.</p>
-        <div><Btn variant="ghost" icon="↺" onClick={() => setStatus('idle')}>Send another enquiry</Btn></div>
+        <h2 className="display-m">Thank you for your enquiry.</h2>
+        <p>Our team will respond with a quotation stating tooling cost and lead time separately. For urgent requirements, please call <a href={site.phone.href}>{site.phone.display}</a>.</p>
+        <div><Btn variant="ghost" icon="↺" onClick={() => setStatus('idle')}>Submit another enquiry</Btn></div>
       </div>
     );
   }
@@ -129,8 +129,8 @@ export function EnquiryForm() {
       <Field id="targetPrice" label="Target price" error={errors.targetPrice} full hint="Per piece, in rupees or your currency.">
         <input id="targetPrice" name="targetPrice" placeholder="₹ 450 per piece" {...aria('targetPrice')} />
       </Field>
-      <Field id="message" label="About the part" required full error={errors.message}>
-        <textarea id="message" name="message" required rows={5} placeholder="Part name, application, weight, machining needs and timelines." {...aria('message')} />
+      <Field id="message" label="Component details" required full error={errors.message}>
+        <textarea id="message" name="message" required rows={5} placeholder="Part name, application, weight, machining requirements and timelines." {...aria('message')} />
       </Field>
       <div className="field field-full">
         <span className="field-title" id="drawing-label">Drawing</span>
@@ -155,8 +155,8 @@ export function EnquiryForm() {
       </div>
       {status === 'error' && <p className="form-alert" role="alert">{message}</p>}
       <div className="form-submit">
-        <Btn type="submit" busy={status === 'submitting'}>{status === 'submitting' ? 'Sending…' : 'Send enquiry'}</Btn>
-        <p className="hint">We reply with tooling cost and lead time shown separately.</p>
+        <Btn type="submit" busy={status === 'submitting'}>{status === 'submitting' ? 'Submitting…' : 'Submit enquiry'}</Btn>
+        <p className="hint">Our quotation states tooling cost and lead time separately.</p>
       </div>
     </form>
   );

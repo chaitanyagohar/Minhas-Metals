@@ -1,7 +1,7 @@
 const reasons = [
-  { title: 'One roof', body: 'Melting, moulding, blasting, testing and machining at our own works. Your part never leaves our control.' },
-  { title: 'Every heat checked', body: 'Spectro analysis before the pour. If the chemistry is out, it is corrected in the furnace, never after.' },
-  { title: 'Clear quotes', body: 'Send a drawing, grade, volume and target price. Your quotation shows tooling cost and lead time separately.' },
+  { title: 'Under one roof', body: 'Melting, moulding, shot blasting, machining and testing are carried out in-house, giving OEMs one supplier from raw casting to finished component.' },
+  { title: 'In-house testing', body: 'Spectro analysis, microstructure examination, Brinell hardness testing and sand testing are available on site for every batch.' },
+  { title: 'Castings to customer drawing', body: 'Components are developed to the customer’s drawing, material grade and annual volume, with tooling cost and lead time stated separately in the quotation.' },
 ];
 
 export function WhyUs() {
@@ -10,8 +10,8 @@ export function WhyUs() {
       <div className="container front">
         <div className="why-head">
           <div>
-            <p className="label">Why OEMs work with us</p>
-            <h2 id="why-title" className="xh2">Built for the repeat order.</h2>
+            <p className="label">Why Minhas Metals</p>
+            <h2 id="why-title" className="xh2">A single source for cast and machined components.</h2>
           </div>
         </div>
         <ol className="why-reasons">

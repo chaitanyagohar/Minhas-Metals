@@ -54,7 +54,7 @@ export function Header() {
           ))}
         </nav>
         <div className="hdr-right">
-          <Btn href="/contact" className="hdr-cta mag">Request a quote</Btn>
+          <Btn href="/contact" className="hdr-cta mag">Request a quotation</Btn>
           <button type="button" className="hdr-menu" aria-expanded={open} aria-controls="menu-ov" onClick={() => setOpen((o) => !o)}>
             <span>{open ? 'Close' : 'Menu'}</span>
             <i aria-hidden="true" />

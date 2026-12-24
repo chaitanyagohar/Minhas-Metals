@@ -5,11 +5,11 @@ import { resolvedIndustries } from '@/lib/resolveProducts';
 import { Btn } from '@/components/Btn';
 
 const cards: Record<string, { src: string; alt: string }> = {
-  earthmoving: { src: '/images/industries/earthmoving.jpg', alt: 'Side cutters cast by Minhas Metals' },
-  automotive: { src: '/images/industries/automotive.jpg', alt: 'Steering knuckle casting by Minhas Metals' },
-  agriculture: { src: '/images/industries/agriculture.jpg', alt: 'Tractor gearbox housing castings by Minhas Metals' },
-  industrial: { src: '/images/industries/industrial.jpg', alt: 'Impeller bearing housing casting by Minhas Metals' },
-  railways: { src: '/images/industries/railways.jpg', alt: '160 kN plate made by Minhas Metals for railway use' },
+  earthmoving: { src: '/images/parts/industry-earthmoving.jpg', alt: 'Side cutters cast by Minhas Metals' },
+  automotive: { src: '/images/parts/industry-automotive.jpg', alt: 'Steering knuckle casting by Minhas Metals' },
+  agriculture: { src: '/images/parts/industry-agriculture.jpg', alt: 'Tractor gearbox housing castings by Minhas Metals' },
+  industrial: { src: '/images/parts/industry-industrial.jpg', alt: 'Impeller bearing housing casting by Minhas Metals' },
+  railways: { src: '/images/parts/industry-railways.jpg', alt: '160 kN plate made by Minhas Metals for railway use' },
 };
 
 export function HomeProducts() {
@@ -20,10 +20,10 @@ export function HomeProducts() {
         <div className="hprod-head">
           <div>
             <p className="label">Products</p>
-            <h2 id="hprod-title" className="xh2">Poured for five industries.</h2>
-            <p className="hprod-lead">A few of the parts we cast to customer drawings and grades.</p>
+            <h2 id="hprod-title" className="xh2">Product range by industry.</h2>
+            <p className="hprod-lead">Ground engaging tools, housings, brake parts and engineered castings, supplied to customer drawings.</p>
           </div>
-          <Btn href="/products" variant="ghost">All products</Btn>
+          <Btn href="/products" variant="ghost">View all products</Btn>
         </div>
         <div className="hprod-grid">
           {industries.map((ind, i) => {
@@ -39,14 +39,14 @@ export function HomeProducts() {
                 <ul className="hprod-list">
                   {ind.products.filter((p) => productImage(p)).slice(0, 4).map((p) => <li key={p.slug}>{p.name}</li>)}
                 </ul>
-                <span className="hprod-more">View the range</span>
+                <span className="hprod-more">View product range</span>
               </Link>
             );
           })}
         </div>
         <div className="hprod-cta" data-r>
-          <p>Part not listed? We cast to your drawing.</p>
-          <Btn href="/contact" className="mag">Send your drawing</Btn>
+          <p>Looking for a part that is not listed? We develop castings to customer drawings.</p>
+          <Btn href="/contact" className="mag">Request a quotation</Btn>
         </div>
       </div>
     </section>

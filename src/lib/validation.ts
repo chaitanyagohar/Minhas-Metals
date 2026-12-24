@@ -38,22 +38,22 @@ export function readFields(get: (key: string) => unknown): EnquiryFields {
 
 export function validateEnquiry(f: EnquiryFields): FieldErrors {
   const e: FieldErrors = {};
-  if (f.name.trim().length < 2) e.name = 'Enter your name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Enter a valid email address.';
+  if (f.name.trim().length < 2) e.name = 'Please enter your name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Please enter a valid email address.';
   const digits = f.phone.replace(/\D/g, '');
-  if (digits.length < 10 || digits.length > 15) e.phone = 'Enter a phone number with 10 to 15 digits.';
-  if (f.grade && !(GRADE_OPTIONS as readonly string[]).includes(f.grade)) e.grade = 'Choose a grade from the list.';
-  if (f.volume && !/^\d{1,9}$/.test(f.volume.replace(/[,\s]/g, ''))) e.volume = 'Enter a whole number.';
-  if (f.message.trim().length < 10) e.message = 'Tell us about the part in at least 10 characters.';
-  if (f.message.length > 3000) e.message = 'Keep the message under 3,000 characters.';
-  if (f.consent !== 'yes') e.consent = 'Confirm this so we can reply to you.';
+  if (digits.length < 10 || digits.length > 15) e.phone = 'Please enter a phone number with 10 to 15 digits.';
+  if (f.grade && !(GRADE_OPTIONS as readonly string[]).includes(f.grade)) e.grade = 'Please select a material from the list.';
+  if (f.volume && !/^\d{1,9}$/.test(f.volume.replace(/[,\s]/g, ''))) e.volume = 'Please enter a whole number.';
+  if (f.message.trim().length < 10) e.message = 'Please describe the component in at least 10 characters.';
+  if (f.message.length > 3000) e.message = 'Please keep the message under 3,000 characters.';
+  if (f.consent !== 'yes') e.consent = 'Please provide your consent so that we can respond.';
   return e;
 }
 
 export function validateFile(file: { name: string; size: number } | null): string | undefined {
   if (!file || file.size === 0) return undefined;
-  if (file.size > MAX_FILE_BYTES) return 'Files must be under 4 MB. Email larger drawings to us.';
+  if (file.size > MAX_FILE_BYTES) return 'Files must be under 4 MB. Please email larger drawings to us.';
   const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
-  if (!ALLOWED_EXTENSIONS.includes(ext)) return 'Upload a PDF, DWG, DXF, STEP, IGES, PNG or JPG file.';
+  if (!ALLOWED_EXTENSIONS.includes(ext)) return 'Please upload a PDF, DWG, DXF, STEP, IGES, PNG or JPG file.';
   return undefined;
 }

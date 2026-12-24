@@ -1,11 +1,9 @@
 import { pageMetadata, productListJsonLd } from '@/lib/seo';
 import { resolvedIndustries } from '@/lib/resolveProducts';
-import { media } from '@/content/media';
-import { PageHero } from '@/components/PageHero';
+import { ProductsHero } from '@/components/PageHero';
 import { IndustryProducts } from '@/components/IndustryProducts';
 import { JsonLd } from '@/components/JsonLd';
 import { ClosingCta } from '@/components/ClosingCta';
-import { Btn } from '@/components/Btn';
 
 export const metadata = pageMetadata({
   title: 'Castings for Earthmoving, Automotive, Agriculture, Industry and Railways',
@@ -17,21 +15,14 @@ export default function ProductsPage() {
   const industries = resolvedIndustries();
   return (
     <>
-      <PageHero
+      <ProductsHero
         eyebrow="Products"
-        title={<>Parts poured for <span className="accent-text">five industries.</span></>}
-        lead="Every part below is poured to the customer's drawing and grade. Choose a part to view it, or send us your own drawing for a quotation."
+        title={<>Wear parts and <span className="accent-text">engineered castings.</span></>}
+        lead="Ground engaging tools, gearbox housings, brake components, bearing housings and railway plates, manufactured to customer drawings."
         crumbs={[{ name: 'Products', path: '/products' }]}
-        image={media.excavator}
+        industries={industries.map(({ slug, name }) => ({ slug, name }))}
       />
       <div className="products-wrap" data-theme="light">
-        <nav aria-label="Industries" className="jump-nav container">
-          <ul>
-            {industries.map((ind) => (
-              <li key={ind.slug}><Btn href={`#${ind.slug}`} variant="ghost" icon="↓">{ind.name}</Btn></li>
-            ))}
-          </ul>
-        </nav>
         <IndustryProducts industries={industries} />
       </div>
       <JsonLd data={productListJsonLd(industries)} />

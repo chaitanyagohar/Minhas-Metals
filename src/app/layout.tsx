@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import '@/styles/experience.css';
+import '@/styles/revision-13.css';
 import { display, mono, sans } from './fonts';
 import { site } from '@/content/site';
 import { organizationJsonLd } from '@/lib/seo';

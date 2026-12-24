@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/seo';
 import { infrastructure, tolerance } from '@/content/capabilities';
 import { media } from '@/content/media';
-import { PageHero } from '@/components/PageHero';
+import { CapabilitiesHero } from '@/components/PageHero';
 import { GradesTable } from '@/components/GradesTable';
 import { Media } from '@/components/Media';
 import { QualityBlock } from '@/components/QualityBlock';
@@ -9,28 +9,27 @@ import { ClosingCta } from '@/components/ClosingCta';
 
 export const metadata = pageMetadata({
   title: 'Foundry Capabilities: Grades, Tolerances and Infrastructure',
-  description: 'Induction melting, machine and hand moulding to 450 kg, in-house heat treatment, CNC machining and 6 kW laser cutting. Grey iron, SG iron, steel and aluminium.',
+  description: 'Induction melting, machine and hand moulding to 450 kg, shot blasting, CNC machining and 6 kW laser cutting. Grey iron, SG iron, steel, aluminium and brass.',
   path: '/capabilities',
 });
 
 export default function CapabilitiesPage() {
   return (
     <>
-      <PageHero
+      <CapabilitiesHero
         eyebrow="Capabilities"
-        title={<>From melt to <span className="accent-text">machined.</span></>}
-        lead="Induction melting, machine and hand moulding, shot blasting, CNC machining, and 6 kW fibre laser and plasma cutting at our works in Dera Bassi, Punjab."
+        title={<>Foundry, machining and <span className="accent-text">testing facilities.</span></>}
+        lead="Our infrastructure covers induction melting, machine and hand moulding, shot blasting, CNC machining, laser and plasma cutting, and metallurgical testing."
         crumbs={[{ name: 'Capabilities', path: '/capabilities' }]}
-        image={media.cnc}
       />
       <section className="section" data-theme="light" aria-labelledby="infra-title">
         <div className="container">
           <div className="section-head split">
             <div>
               <p className="label">Infrastructure</p>
-              <h2 id="infra-title" className="xh2" data-r>The plant behind every casting.</h2>
+              <h2 id="infra-title" className="xh2" data-r>Plant and equipment.</h2>
             </div>
-            <p className="lead" data-r>The machine moulding line and automatic sand plant give steady output on repeat orders, while the hand moulding floor takes single pieces up to 450 kg.</p>
+            <p className="lead" data-r>Equipment for series production of machine-moulded castings and for hand-moulded single-piece castings of up to 450 kg.</p>
           </div>
           <dl className="spec-list">
             {infrastructure.map((i) => (
@@ -44,9 +43,9 @@ export default function CapabilitiesPage() {
           <div className="section-head split">
             <div>
               <p className="label">Metals and grades</p>
-              <h2 id="grades-title" className="xh2" data-r>Poured to your grade and standard.</h2>
+              <h2 id="grades-title" className="xh2" data-r>Ferrous and non-ferrous casting grades.</h2>
             </div>
-            <p className="lead" data-r>Other grades are poured to order against a drawing. General tolerance class {tolerance.range} to {tolerance.standard}.</p>
+            <p className="lead" data-r>Other grades are supplied against customer drawings. General casting tolerance: {tolerance.range} to {tolerance.standard}.</p>
           </div>
           <GradesTable />
         </div>
@@ -55,9 +54,9 @@ export default function CapabilitiesPage() {
         <div className="container split-block">
           <div className="prose">
             <p className="label">Finishing and fabrication</p>
-            <h2 id="finish-title" className="xh2" data-r>Shot-blasted, fettled and machined.</h2>
-            <p>Castings leave the foundry shot-blasted in our tumbler and fettled, and machined on our CNC turning centre where the drawing calls for it.</p>
-            <p>A 6 kW fibre laser and plasma cutting support our fabrication work.</p>
+            <h2 id="finish-title" className="xh2" data-r>Fettling, shot blasting and CNC machining.</h2>
+            <p>All castings are fettled and shot-blasted before dispatch. Components are supplied as cast or fully machined on our CNC turning centre, as specified by the customer.</p>
+            <p>A 6 kW fibre laser and plasma cutting machine are used for support plates, brackets and fabricated components.</p>
           </div>
           <div data-reveal="clip"><Media src={media.cnc.src} alt={media.cnc.alt} label="CNC turning centre" ratio="4 / 3" /></div>
         </div>
@@ -65,8 +64,8 @@ export default function CapabilitiesPage() {
       <QualityBlock
         id="quality"
         eyebrow="Quality assurance"
-        title="Every heat verified in-house."
-        body="Our metallurgical testing laboratory verifies every heat before it leaves the floor, which is why a rejection on our floor rarely becomes a rejection on yours."
+        title="In-house metallurgical laboratory."
+        body="Our laboratory is equipped for spectro analysis, microstructure examination, Brinell hardness testing and sand testing. Only castings that conform to the specified grade are released for dispatch."
       />
       <ClosingCta />
     </>

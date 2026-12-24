@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { media } from '@/content/media';
-import { materialsText } from '@/content/site';
 import { Btn } from '@/components/Btn';
 
 type ReadyWindow = Window & { __mmReady?: boolean };
@@ -47,9 +46,9 @@ export function HeroStage() {
             <span className="ht-line"><span className="ht-word">Stronger parts.</span></span>
             <span className="ht-line o"><span className="ht-word">Longer life.</span></span>
           </h1>
-          <p className="hstage-lead fade">Castings in {materialsText}, poured to your drawing and machined in-house for OEMs.</p>
+          <p className="hstage-lead fade">Manufacturers of ferrous and non-ferrous castings, wear parts and machined components for original equipment manufacturers across India.</p>
           <div className="hero-actions fade">
-            <Btn href="/contact" className="mag">Request a quote</Btn>
+            <Btn href="/contact" className="mag">Request a quotation</Btn>
             <Btn href="/products" variant="light" className="mag">Explore products</Btn>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/content/site';
-import { PageHero } from '@/components/PageHero';
+import { PlainHero } from '@/components/PageHero';
 
 export const metadata = pageMetadata({
   title: 'Privacy Notice',
@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero actions={false} eyebrow="Legal" title="Privacy notice" lead="Last updated November 2026." crumbs={[{ name: 'Privacy notice', path: '/privacy' }]} />
+      <PlainHero eyebrow="Legal" title="Privacy notice" lead="Last updated November 2026." crumbs={[{ name: 'Privacy notice', path: '/privacy' }]} />
       <section className="section" data-theme="light" data-st="- - hide none">
         <div className="container prose legal">
           <h2 className="display-s">Who we are</h2>

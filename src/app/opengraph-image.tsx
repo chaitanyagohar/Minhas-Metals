@@ -17,7 +17,7 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 100, fontWeight: 800, color: '#141414', lineHeight: 1 }}>Stronger parts.</div>
           <div style={{ fontSize: 100, fontWeight: 800, color: '#E25A12', lineHeight: 1 }}>Longer life.</div>
         </div>
-        <div style={{ fontSize: 28, color: '#4A4A48' }}>Grey iron · SG iron · Steel · Aluminium castings · Dera Bassi, Punjab</div>
+        <div style={{ fontSize: 28, color: '#4A4A48' }}>Grey iron · SG iron · Steel · Aluminium · Brass · Dera Bassi, Punjab</div>
       </div>
     ),
     size,

@@ -260,7 +260,7 @@ html.motion .fade { opacity: 0; animation: fadeFallback 0s 7s forwards; }
 
 /* Real photography additions */
 .media-contain { background: #fff; }
-.media-contain img { padding: 6%; }
+.media-contain img { padding: 0; }
 .hprod-img.is-contain { background: #fff; }
 .hprod-img.is-contain img { padding: 8%; }
 .logo img.logo-file { width: auto; height: 30px; }
@@ -583,29 +583,3 @@ body { padding-bottom: 0 !important; }
   .hstage-v2 .hstage-media img { object-position: 68% 30% !important; }
   .hstage-v2 .hstage-shade { background: linear-gradient(180deg, rgba(14, 14, 14, 0.25) 0%, rgba(14, 14, 14, 0.15) 25%, rgba(14, 14, 14, 0.75) 52%, rgba(14, 14, 14, 0.96) 75%, var(--night) 100%) !important; }
 }
-
-/* Type: Schibsted Grotesk everywhere, bold headings with normal tracking, no typewriter labels */
-html:root { --font-d: var(--font-sans), Arial, sans-serif; --font-m: var(--font-sans), Arial, sans-serif; }
-.hstage-h1, .xh2, .phero-title, .xcta-title, .clients-title, .display-hero, .display-xl, .display-l, .display-m, .display-s, .industry-name { font-weight: 700 !important; letter-spacing: -0.025em !important; }
-.hstage-v2 .hstage-h1 { letter-spacing: -0.03em !important; line-height: 0.95; }
-.statement-text { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
-.hprod-card h3, .why-reasons h3, .pgrid h3, .product-name, .stat-value, .hprod-cta p { font-weight: 600; letter-spacing: -0.015em; }
-.smq-row strong, .hfacts dd { font-weight: 700; letter-spacing: -0.02em; }
-.label, .smq-row span, .sw, .hprod-num, .breadcrumbs, .nav-link, .menu-label { font-family: var(--font-sans), Arial, sans-serif !important; font-weight: 600; letter-spacing: 0.08em; }
-.smq-row span { font-weight: 500; letter-spacing: 0.06em; }
-.logo-word { font-weight: 700; letter-spacing: 0; }
-
-/* Oswald for headings, big figures and small labels; Schibsted Grotesk for reading text */
-html:root { --font-d: var(--font-display), 'Arial Narrow', Arial, sans-serif; --font-m: var(--font-display), 'Arial Narrow', Arial, sans-serif; }
-.hstage-h1, .xh2, .phero-title, .xcta-title, .clients-title, .display-hero, .display-xl, .display-l, .display-m, .display-s, .industry-name, .statement-text,
-.hprod-card h3, .why-reasons h3, .pgrid h3, .product-name, .stat-value, .hprod-cta p, .smq-row strong, .logo-word {
-  font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important;
-}
-.hstage-h1, .phero-title, .xcta-title { line-height: 1.02 !important; }
-.hstage-v2 .hstage-h1 { font-size: clamp(64px, 9.4vw, 176px); text-transform: uppercase; letter-spacing: 0.005em !important; }
-.xh2 { line-height: 1.05; }
-.statement-text { font-weight: 500 !important; line-height: 1.2; }
-.hprod-card h3, .why-reasons h3, .pgrid h3, .product-name { font-weight: 500 !important; }
-.label, .smq-row span, .hprod-num, .breadcrumbs { font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif !important; font-weight: 500; letter-spacing: 0.1em; }
-.logo-word { text-transform: uppercase; letter-spacing: 0.02em !important; }
-@media (max-width: 760px) { .hstage-v2 .hstage-h1 { font-size: clamp(54px, 16vw, 96px); } }

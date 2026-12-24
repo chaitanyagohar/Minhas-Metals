@@ -8,7 +8,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div className="footer-sign">
           <p className="footer-signoff">Casting strength.<br /><span>Delivering value.</span></p>
-          <Btn href="/contact" className="mag">Send a drawing</Btn>
+          <Btn href="/contact" className="mag">Request a quotation</Btn>
         </div>
         <div>
           <h2 className="label">Works</h2>

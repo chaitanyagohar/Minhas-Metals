@@ -30,21 +30,21 @@ export const services = [
 export const ferrous: GradeFamily[] = [
   { family: 'Grey iron', standard: 'IS 210', grades: ['FG 150', 'FG 200', 'FG 260', 'FG 260 A', 'FG 300', 'FG 350'] },
   { family: 'SG iron', standard: 'IS 1865', grades: ['SG 400/15', 'SG 400/18', 'SG 450/10', 'SG 500/7', 'SG 600/3'] },
-  { family: 'Steel', grades: ['IS 1030', '20MnCr5', '25CrMo4', 'EN-8', 'EN-15'], note: 'Other grades to drawing' },
+  { family: 'Steel', grades: ['IS 1030', '20MnCr5', '25CrMo4', 'EN-8', 'EN-15'], note: 'Other grades available to drawing' },
 ];
 
 export const nonFerrous: GradeFamily[] = [
-  { family: 'Aluminium', grades: ['Al-Si', 'Al-Si-Mg', 'Al-Si-Cu'], note: 'Other grades poured to order' },
+  { family: 'Aluminium', grades: ['Al-Si', 'Al-Si-Mg', 'Al-Si-Cu'], note: 'Other grades available to order' },
   { family: 'Brass', grades: ['Grades to drawing'] },
 ];
 
 export const tolerance = { standard: 'ISO 8062-3', range: 'CT11–CT13' };
 
 export const qualityChecks = [
-  { name: 'Spectro analysis', checks: 'Chemistry', detail: 'Every heat is analysed before the ladle moves. If the chemistry is out, it is corrected in the furnace.' },
-  { name: 'Microstructure review', checks: 'Grain structure', detail: 'Samples are reviewed under the microscope to confirm the structure of the grade.' },
-  { name: 'Brinell hardness', checks: 'Mechanical conformance', detail: 'Hardness is tested before castings leave the floor.' },
-  { name: 'Sand lab', checks: 'Moulding sand', detail: 'Moulding sand is tested so moulds stay consistent from batch to batch.' },
+  { name: 'Spectro analysis', checks: 'Chemistry', detail: 'Chemical composition of every heat is analysed before pouring and corrected in the furnace where required.' },
+  { name: 'Microstructure review', checks: 'Grain structure', detail: 'Microscopic examination of samples to confirm the structure specified for the grade.' },
+  { name: 'Brinell hardness', checks: 'Mechanical conformance', detail: 'Brinell hardness (BHN) testing before castings are released for dispatch.' },
+  { name: 'Sand lab', checks: 'Moulding sand', detail: 'Testing of moulding sand properties for consistent mould quality and casting finish.' },
 ];
 
 export const strengths = [
@@ -57,10 +57,10 @@ export const strengths = [
 ];
 
 export const rfqSteps = [
-  { title: 'Your drawing', detail: 'PDF, DWG, DXF or STEP.' },
+  { title: 'Drawing', detail: 'PDF, DWG, DXF or STEP format.' },
   { title: 'Material grade', detail: 'Grey iron, SG iron, steel, aluminium or brass.' },
-  { title: 'Annual volume', detail: 'So we quote for your real quantities.' },
-  { title: 'Target price', detail: 'So we quote against your budget.' },
+  { title: 'Annual volume', detail: 'Number of pieces required per year.' },
+  { title: 'Target price', detail: 'Per piece, in rupees or your currency.' },
 ];
 
-export const rfqReturns = 'You receive a quotation with tooling cost and lead time shown separately.';
+export const rfqReturns = 'To receive a quotation, please share the following details with our team.';

@@ -42,16 +42,16 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
                   {shown.map((p) => (
                     <li key={p.slug} data-reveal>
                       <button type="button" className="product-card" aria-haspopup="dialog" aria-label={`View ${p.name}`} data-cursor="View" onClick={() => open(p, ind)}>
-                        <Media src={productImage(p)} fit="cover" alt={`${p.name} casting by Minhas Metals`} label={p.name} ratio="1 / 1" sizes="(min-width: 900px) 25vw, 50vw" />
+                        <Media src={productImage(p)} fit="contain" alt={`${p.name} casting by Minhas Metals`} label={p.name} ratio="1 / 1" sizes="(min-width: 900px) 25vw, 50vw" />
                         <span className="product-name">{p.name}</span>
-                        <span className="product-view">{p.gallery?.length ? `View ${p.gallery.length + 1} photos` : 'View part'}</span>
+                        <span className="product-view">{p.gallery?.length ? `View ${p.gallery.length + 1} photos` : 'View details'}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
               )}
               {others.length > 0 && (
-                <p className="also-cast"><span className="label">Also cast to drawing</span>{others.map((p) => p.name).join(' · ')}</p>
+                <p className="also-cast"><span className="label">Also supplied</span>{others.map((p) => p.name).join(' · ')}</p>
               )}
             </div>
           </section>
@@ -69,12 +69,12 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
         {sel && (
           <div className="pd-inner">
             <div className="pd-media">
-              <Media src={photos[shot]} fit="cover" alt={`${sel.p.name} casting by Minhas Metals`} label={sel.p.name} ratio="1 / 1" />
+              <Media src={photos[shot]} fit="contain" alt={`${sel.p.name} casting by Minhas Metals`} label={sel.p.name} ratio="1 / 1" />
               {photos.length > 1 && (
                 <div className="pd-thumbs">
                   {photos.map((src, i) => (
                     <button key={src} type="button" className={i === shot ? 'is-on' : ''} aria-label={`Show photo ${i + 1} of ${photos.length}`} aria-pressed={i === shot} onClick={() => setShot(i)}>
-                      <Image src={src} alt="" fill sizes="96px" style={{ objectFit: 'cover' }} />
+                      <Image src={src} alt="" fill sizes="96px" style={{ objectFit: 'contain' }} />
                     </button>
                   ))}
                 </div>
@@ -85,9 +85,9 @@ export function IndustryProducts({ industries }: { industries: Industry[] }) {
               <h3 id="pd-title" className="display-m">{sel.p.name}</h3>
               <p>{sel.p.summary}</p>
               {sel.p.material && <p className="pd-material"><span className="label">Material</span>{sel.p.material}</p>}
-              <p className="muted">Poured to your drawing and grade, shot-blasted and fettled, and machined where the drawing calls for it.</p>
+              <p className="muted">Supplied as cast or fully machined, to the customer’s drawing and material grade.</p>
               <div className="pd-actions">
-                <Btn href={`/contact?part=${encodeURIComponent(sel.p.name)}`}>Enquire about this part</Btn>
+                <Btn href={`/contact?part=${encodeURIComponent(sel.p.name)}`}>Enquire now</Btn>
                 <Btn variant="ghost" icon="×" onClick={() => setSel(null)}>Close</Btn>
               </div>
             </div>

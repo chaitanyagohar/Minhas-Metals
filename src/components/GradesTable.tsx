@@ -3,7 +3,7 @@ import { ferrous, nonFerrous, tolerance } from '@/content/capabilities';
 export function GradesTable() {
   return (
     <table className="spec-table">
-      <caption className="sr-only">Metals and grades poured by Minhas Metals</caption>
+      <caption className="sr-only">Materials and grades supplied by Minhas Metals</caption>
       <thead>
         <tr>
           <th scope="col">Material</th>
